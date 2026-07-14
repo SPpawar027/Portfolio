@@ -28,117 +28,152 @@ function makeLoader() {
 }
 
 function makeDesign() {
-    particlesJS("particles-js", {
-        particles: {
-            number: {
-                value: window.innerWidth <= 768 ? 30 : 60,
-                density: {
-                    enable: true,
-                    value_area: 800,
-                },
-            },
-            color: {
-                value: "#909090",
-            },
-            shape: {
-                type: "circle",
-                stroke: {
-                    width: 0,
-                    color: "#000000",
-                },
-                polygon: {
-                    nb_sides: 5,
-                },
-                image: {
-                    src: "img/github.svg",
-                    width: 100,
-                    height: 100,
-                },
-            },
-            opacity: {
-                value: 0.5,
-                random: false,
-                anim: {
-                    enable: false,
-                    speed: 1,
-                    opacity_min: 0.1,
-                    sync: false,
-                },
-            },
-            size: {
-                value: 3,
-                random: true,
-                anim: {
-                    enable: false,
-                    speed: 40,
-                    size_min: 0.1,
-                    sync: false,
-                },
-            },
-            line_linked: {
-                enable: true,
-                distance: 150,
-                color: "#ffffff",
-                opacity: 0.4,
-                width: 1,
-            },
-            move: {
-                enable: true,
-                speed: 6,
-                direction: "none",
-                random: false,
-                straight: false,
-                out_mode: "out",
-                bounce: false,
-                attract: {
-                    enable: false,
-                    rotateX: 600,
-                    rotateY: 1200,
-                },
-            },
-        },
-        interactivity: {
-            detect_on: "canvas",
-            events: {
-                onhover: {
-                    enable: true,
-                    mode: "repulse",
-                },
-                onclick: {
-                    enable: true,
-                    mode: "push",
-                },
-                resize: true,
-            },
-            modes: {
-                grab: {
-                    distance: 400,
-                    line_linked: {
-                        opacity: 1,
-                    },
-                },
-                bubble: {
-                    distance: 400,
-                    size: 40,
-                    duration: 2,
-                    opacity: 8,
-                    speed: 3,
-                },
-                repulse: {
-                    distance: 200,
-                    duration: 0.4,
-                },
-                push: {
-                    particles_nb: 4,
-                },
-                remove: {
-                    particles_nb: 2,
-                },
-            },
-        },
-        retina_detect: true,
+    const canvas = document.getElementById('particles-js');
+    if (!canvas) return;
+
+    // Replace the div with a canvas element
+    const c = document.createElement('canvas');
+    c.id = 'particles-canvas';
+    c.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+    canvas.style.position = 'relative';
+    canvas.appendChild(c);
+
+    const ctx = c.getContext('2d');
+    let W = c.width  = canvas.offsetWidth  || window.innerWidth;
+    let H = c.height = canvas.offsetHeight || window.innerHeight;
+
+    const isMobile = window.innerWidth <= 768;
+    const COUNT    = isMobile ? 40 : 80;
+    const MAX_DIST = 200;   // max distance to draw a connecting line
+    const MOUSE_RADIUS = 160; // radius of mouse influence
+    const SPEED    = 0.6;
+
+    let mouse = { x: -9999, y: -9999 };
+
+    // Track mouse on the WINDOW so it works even when particles-js div clips pointer-events
+    window.addEventListener('mousemove', (e) => {
+        const rect = c.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
     });
+    window.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+    });
+
+    window.addEventListener('resize', () => {
+        W = c.width  = canvas.offsetWidth  || window.innerWidth;
+        H = c.height = canvas.offsetHeight || window.innerHeight;
+        initParticles();
+    });
+
+    class Particle {
+        constructor() { this.reset(true); }
+        reset(init) {
+            this.x  = Math.random() * W;
+            this.y  = Math.random() * H;
+            this.r  = Math.random() * 2 + 1;
+            const angle = Math.random() * Math.PI * 2;
+            this.vx = Math.cos(angle) * SPEED;
+            this.vy = Math.sin(angle) * SPEED;
+            this.opacity = Math.random() * 0.3 + 0.35;
+        }
+        update() {
+            // Mouse attraction — particles steer toward cursor
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < MOUSE_RADIUS && dist > 0) {
+                // Steer factor: strongest close to cursor, fades at edge
+                const force  = (1 - dist / MOUSE_RADIUS) * 0.04;
+                this.vx += (dx / dist) * force;
+                this.vy += (dy / dist) * force;
+            }
+
+            // Clamp speed so attraction doesn't make them too fast
+            const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+            if (speed > SPEED * 3.5) {
+                this.vx = (this.vx / speed) * SPEED * 3.5;
+                this.vy = (this.vy / speed) * SPEED * 3.5;
+            }
+            // Gradually restore natural speed when far from mouse
+            if (dist >= MOUSE_RADIUS) {
+                this.vx *= 0.995;
+                this.vy *= 0.995;
+                const s = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (s < SPEED * 0.5 && s > 0) {
+                    this.vx = (this.vx / s) * SPEED * 0.5;
+                    this.vy = (this.vy / s) * SPEED * 0.5;
+                }
+            }
+
+            this.x += this.vx;
+            this.y += this.vy;
+
+            // Wrap around edges
+            if (this.x < -10) this.x = W + 10;
+            if (this.x > W + 10) this.x = -10;
+            if (this.y < -10) this.y = H + 10;
+            if (this.y > H + 10) this.y = -10;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(180,180,180,${this.opacity})`;
+            ctx.fill();
+        }
+    }
+
+    let particles = [];
+    function initParticles() {
+        particles = [];
+        for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+    }
+    initParticles();
+
+    function drawLines() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx   = particles[i].x - particles[j].x;
+                const dy   = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < MAX_DIST) {
+                    const alpha = (1 - dist / MAX_DIST) * 0.3;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+
+            // Extra bright line from particle to mouse cursor
+            const mdx  = particles[i].x - mouse.x;
+            const mdy  = particles[i].y - mouse.y;
+            const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+            if (mdist < MOUSE_RADIUS * 0.85) {
+                const alpha = (1 - mdist / (MOUSE_RADIUS * 0.85)) * 0.55;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+            }
+        }
+    }
+
+    function loop() {
+        ctx.clearRect(0, 0, W, H);
+        drawLines();
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(loop);
+    }
+    loop();
 }
+
 
 function typedAnimation() {
     var typeData = new Typed(".role", {
@@ -222,21 +257,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Force scroll restoration to manual to prevent browser scroll conflict with Locomotive Scroll
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
-window.scrollTo(0, 0);
+// scrollRestoration is already set to 'manual' in <head> — no need to repeat here.
 
 let scroller;
 
 function initScrollAndGSAP() {
+    // Hard-reset the scroll container before Locomotive touches it.
+    // This prevents the browser's restored scroll position from leaking
+    // into Locomotive's internal state after a reload from mid-page.
+    const scrollEl = document.querySelector('#main-scroll-container');
+    if (scrollEl) {
+        scrollEl.scrollTop = 0;
+        scrollEl.scrollLeft = 0;
+    }
+    window.scrollTo(0, 0);
+
     // 1. Initialize Locomotive Scroll
     scroller = new LocomotiveScroll({
-        el: document.querySelector('#main-scroll-container'),
+        el: scrollEl || document.querySelector('#main-scroll-container'),
         smooth: true,
         multiplier: 1.25,
         lerp: 0.1,
+        initPosition: { x: 0, y: 0 },
         smartphone: {
             smooth: false
         },
@@ -245,7 +287,8 @@ function initScrollAndGSAP() {
         }
     });
 
-
+    // Force Locomotive to the very top immediately after init
+    scroller.scrollTo(0, { duration: 0, disableLerp: true });
 
     // Update ScrollTrigger when Locomotive scroll updates
     scroller.on('scroll', (args) => {

@@ -19,14 +19,26 @@
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
     <!-- Locomotive Scroll CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css" />
+
+    <!-- Scroll restoration fix: must run in <head> before any layout/scroll happens -->
+    <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        // Zero out native scroll immediately — before DOM paint
+        window.scrollTo(0, 0);
+    </script>
 </head>
 
 <body>
 
     <script>
         // Prevent FOUC / flash of preloader on reloads
+        // Using createElement instead of document.write() to avoid double-reload on live server
         if (sessionStorage.getItem('portfolio_visited') === 'true') {
-            document.write('<style>#PRELOADER { display: none !important; }</style>');
+            var s = document.createElement('style');
+            s.textContent = '#PRELOADER { display: none !important; }';
+            document.head.appendChild(s);
         }
     </script>
     <!-----------PRELOADER------------>
@@ -1213,7 +1225,6 @@
     <!-----------PROJECT END------------>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <!-- GSAP & ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
