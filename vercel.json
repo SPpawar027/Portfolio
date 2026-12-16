@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/Sagarpawar",
+      "destination": "/assets/resume/Sagar_Pawar_Resume.pdf"
+    }
+  ]
+}

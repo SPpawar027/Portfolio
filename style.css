@@ -1,4 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Handjet:wght@400;500;600&family=Poppins:wght@300;400;700&family=Roboto+Condensed:wght@400;700&family=Caveat+Brush&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Handjet:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&family=Roboto+Condensed:wght@400;700&family=Caveat+Brush&display=swap");
+
+:root {
+    --bg-hero: #000000;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f4f5f8;
+    --bg-dark-band: #0d1017;
+    --bg-dark-card: #151924;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --accent-coral: #fd5252;
+    --accent-purple: #8b5cf6;
+    --accent-purple-soft: rgba(139, 92, 246, 0.12);
+    --accent-coral-soft: rgba(253, 82, 82, 0.12);
+    --accent-green: #10b981;
+    --accent-green-soft: rgba(16, 185, 129, 0.12);
+    --shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --container-max: 1180px;
+}
 
 html {
     scroll-behavior: smooth;
@@ -14,8 +43,7 @@ html::-webkit-scrollbar {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Handjet", cursive;
-    user-select: none;
+    font-family: var(--font-sans);
 }
 
 body {
@@ -195,11 +223,12 @@ body {
 
 .nav-body {
     position: fixed;
-    bottom: 10%;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 10;
+    z-index: 30;
     width: max-content;
+    max-width: 94vw;
 }
 
 .nav-body,
@@ -238,29 +267,33 @@ body {
 }
 
 .nav input:checked~.menu {
-    width: 550px;
-    padding-right: 15px;
-    padding-left: 5px;
+    width: min(620px, calc(94vw - 74px));
+    padding-right: 18px;
+    padding-left: 6px;
 }
 
 .menu li {
     list-style: none;
-    margin: 0 10px;
+    margin: 0 9px;
+    flex-shrink: 0;
 }
 
 .menu li a {
     text-decoration: none;
-    color: #3d3d3d;
+    color: #334155;
     text-transform: uppercase;
+    font-family: var(--font-display);
     font-weight: 600;
-    transition: 0.5s;
-    font-size: 1.5rem;
-    transition: all 0.3s ease;
+    letter-spacing: 0.04em;
+    font-size: 0.88rem;
+    transition: color 0.2s ease;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
 }
 
 .menu li a:hover {
-    color: #161919;
-    border-bottom: 2px solid #161919;
+    color: var(--accent-purple);
+    border-bottom-color: var(--accent-purple);
 }
 
 .nav input {
@@ -520,7 +553,7 @@ canvas {
     background: #ffffff;
     position: relative;
     z-index: 2;
-    padding: 10rem 0 12rem 0;
+    padding: 6rem 0 5rem 0;
 }
 
 /* ----------------------Particle Js----------------------- */
@@ -668,12 +701,12 @@ canvas {
 
 /*-------------------------- ABOUT ME ----------------------------------*/
 .about-me {
-    padding-top: 10rem;
-    padding-bottom: 10rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
     display: flex;
     align-items: center;
     flex-direction: column;
-    margin-bottom: 12vh;
+    margin-bottom: 0;
 }
 
 .head-title, .head-me {
@@ -3734,7 +3767,7 @@ html.has-scroll-dragging {
 /* Container — positioned relative to #home which now has position:relative */
 .scroll-indicator {
     position: absolute;
-    bottom: 36px;
+    bottom: 112px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;

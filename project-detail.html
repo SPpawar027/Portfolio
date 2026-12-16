@@ -2,25 +2,27 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Details</title>
-    <!-- Favicon -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Case Study — Sagar Pawar</title>
+    <meta name="description" content="Detailed engineering case study covering architecture, technical challenges, decisions, and outcomes." />
     <link rel="icon" href="images/myimage.png" type="image/png" />
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Locomotive Scroll CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
     <style>
         :root {
-            --brand-color: #fd5252;
+            --brand-color: #956afa;
             --bg-color: #0b0c10;
             --card-bg: rgba(255, 255, 255, 0.03);
-            --border-color: rgba(255, 255, 255, 0.08);
+            --border-color: rgba(255, 255, 255, 0.1);
             --text-primary: #ffffff;
-            --text-secondary: #aaaaaa;
+            --text-secondary: #b3b8c4;
+            --text-muted: #7b8291;
         }
 
         * {
@@ -30,101 +32,95 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: "Poppins", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-primary);
             overflow-x: hidden;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        /* Dynamic Animated Background */
         .dynamic-bg {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             z-index: -2;
-            background-size: 400% 400%;
+            background: linear-gradient(135deg, #101218 0%, #171a24 100%);
         }
 
         .bg-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             z-index: -1;
-            background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(11, 12, 16, 0.95) 80%);
+            background: radial-gradient(circle at 50% 20%, transparent 10%, rgba(11, 12, 16, 0.94) 80%);
             pointer-events: none;
         }
 
-        /* Navigation */
         .nav-container {
-            width: 90%;
-            max-width: 1200px;
+            width: 92%;
+            max-width: 1140px;
             margin: 0 auto;
-            padding: 2rem 0;
+            padding: 1.75rem 0;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
         }
 
         .back-btn {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 0.6rem;
             color: var(--text-primary);
             text-decoration: none;
-            font-family: 'Outfit', sans-serif;
+            font-family: "Outfit", sans-serif;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 0.96rem;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-color);
-            padding: 0.8rem 1.6rem;
-            border-radius: 50px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(10px);
+            padding: 0.65rem 1.2rem;
+            border-radius: 999px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
         }
 
         .back-btn:hover {
             background: var(--brand-color);
             border-color: var(--brand-color);
-            box-shadow: 0 10px 20px rgba(253, 82, 82, 0.3);
-            transform: translateX(-5px);
+            color: #0b0c10;
+            transform: translateX(-3px);
         }
 
-        .project-details-wrapper {
-            width: 90%;
-            max-width: 1200px;
-            margin: 2rem auto 0 auto;
-            padding-bottom: 8rem;
+        .case-study-wrapper {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding-bottom: 5rem;
             display: flex;
             flex-direction: column;
-            gap: 4rem;
+            gap: 2.5rem;
         }
 
         /* Hero Header */
         .project-hero-card {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 32px;
-            padding: 3.5rem;
+            border-radius: 24px;
+            padding: 2.5rem;
             display: grid;
             grid-template-columns: auto 1fr;
-            gap: 3rem;
+            gap: 2rem;
             align-items: center;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-hero-card.no-logo {
+            grid-template-columns: 1fr;
         }
 
         .project-logo-box {
-            width: 180px;
-            height: 180px;
-            border-radius: 40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .project-logo-box img {
@@ -133,142 +129,171 @@
             object-fit: cover;
         }
 
-        .project-header-info {
+        .case-meta-badges {
             display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .meta-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .meta-badge.brand {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
         }
 
         .project-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3rem;
+            font-family: "Outfit", sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
             font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.1;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
         }
 
         .project-subtitle {
-            font-size: 1.3rem;
+            font-size: 1.08rem;
             color: var(--text-secondary);
-            font-weight: 400;
+            margin-top: 0.35rem;
         }
 
         .project-links {
             display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
         }
 
         .store-btn {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.8rem;
-            color: white;
+            gap: 0.55rem;
+            color: #ffffff;
             text-decoration: none;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--border-color);
-            padding: 0.8rem 1.6rem;
-            border-radius: 12px;
-            font-size: 1rem;
+            padding: 0.62rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
             font-weight: 500;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .store-btn:hover {
-            background: white;
-            color: black;
-            border-color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+            color: #0b0c10;
         }
 
-        .store-btn i {
-            font-size: 1.3rem;
-        }
-
-        /* Content Grid */
-        .project-content-grid {
+        /* Main Case Study Grid */
+        .case-grid {
             display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 1.45fr 0.95fr;
+            gap: 2.5rem;
+            align-items: start;
         }
 
-        /* Left Side: Overview & Media */
-        .left-content {
+        .case-column {
             display: flex;
             flex-direction: column;
-            gap: 4rem;
+            gap: 2rem;
         }
 
-        .content-section {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+        .case-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.75rem;
         }
 
         .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2rem;
+            font-family: "Outfit", sans-serif;
+            font-size: 1.35rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
-            position: relative;
-            padding-bottom: 0.8rem;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border-color);
+            color: #ffffff;
         }
 
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: var(--brand-color);
-            border-radius: 2px;
+        .section-title span {
+            color: var(--brand-color);
         }
 
-        .description-text {
+        .body-text {
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            line-height: 1.8;
+            font-size: 0.96rem;
+            line-height: 1.75;
         }
 
-        /* Screenshot Slider */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            border-radius: 24px;
-            border: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.2);
-            padding: 2rem;
-        }
-
-        .slider-track {
+        .case-list {
+            list-style: none;
             display: flex;
-            gap: 1.5rem;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none; /* Hide scrollbar for Firefox */
+            flex-direction: column;
+            gap: 0.6rem;
         }
 
-        .slider-track::-webkit-scrollbar {
-            display: none; /* Hide scrollbar for Chrome/Safari */
+        .case-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        .case-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--brand-color);
+            font-weight: 700;
+        }
+
+        /* Problem / Approach / Outcome Trio */
+        .trio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .trio-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+
+        .trio-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--brand-color);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Screenshots & Demo */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
         }
 
         .screenshot-slide {
-            flex: 0 0 calc(33.33% - 1rem);
-            scroll-snap-align: start;
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            aspect-ratio: 9/19;
-            transition: transform 0.3s ease;
-        }
-
-        .screenshot-slide:hover {
-            transform: scale(1.03);
+            border: 1px solid var(--border-color);
+            aspect-ratio: 9 / 17;
+            cursor: zoom-in;
+            background: #000;
         }
 
         .screenshot-slide img {
@@ -277,178 +302,71 @@
             object-fit: cover;
         }
 
-        /* Right Side: Showcase Video & Tech */
-        .right-content {
+        .tech-stack-list {
             display: flex;
             flex-direction: column;
-            gap: 4rem;
-        }
-
-        /* iPhone Mockup Frame */
-        .video-showcase-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-        }
-
-        .iphone-mockup {
-            width: 290px;
-            height: 590px;
-            background: #1e2022;
-            border-radius: 48px;
-            border: 12px solid #2d3135;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Dynamic Island / Notch is disabled because the demo video already has its own notch baked in */
-        .iphone-mockup::before {
-            display: none;
-        }
-
-        .video-container {
-            width: 100%;
-            height: 100%;
-            background: black;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .video-container img, 
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Tech Integrations Specs */
-        .tech-integration-specs {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            gap: 0.85rem;
         }
 
         .tech-spec-item {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .tech-spec-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateX(5px);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
         }
 
         .tech-spec-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
+            display: block;
+            font-family: "Outfit", sans-serif;
+            font-size: 1.02rem;
             font-weight: 700;
             color: var(--brand-color);
+            margin-bottom: 0.25rem;
         }
 
         .tech-spec-desc {
             color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.5;
+            font-size: 0.88rem;
         }
 
-        /* Features Section */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-            margin-top: 1rem;
+        /* Other Case Studies Switcher */
+        .other-studies {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
         }
 
-        .feature-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .feature-icon-box {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: rgba(253, 82, 82, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: var(--brand-color);
-        }
-
-        .feature-card-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: white;
-        }
-
-        .feature-card-desc {
+        .other-studies h2 {
+            font-family: "Outfit", sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
             color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
         }
 
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .project-content-grid {
-                grid-template-columns: 1fr;
-                gap: 5rem;
-            }
+        .studies-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
         }
 
-        @media (max-width: 768px) {
-            .project-hero-card {
-                grid-template-columns: 1fr;
-                text-align: center;
-                justify-items: center;
-                padding: 2rem;
-            }
-
-            .project-title {
-                font-size: 2.2rem;
-            }
-
-            .project-links {
-                justify-content: center;
-            }
-
-            .screenshot-slide {
-                flex: 0 0 calc(50% - 0.75rem);
-            }
+        .study-link-chip {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        @media (max-width: 480px) {
-            .screenshot-slide {
-                flex: 0 0 100%;
-            }
+        .study-link-chip:hover,
+        .study-link-chip.is-current {
+            border-color: var(--brand-color);
+            background: rgba(255, 255, 255, 0.1);
         }
 
-        /* ======== LIGHTBOX ======== */
+        /* Lightbox */
         #lightbox {
             position: fixed;
             inset: 0;
@@ -457,11 +375,9 @@
             align-items: center;
             justify-content: center;
             background: rgba(0, 0, 0, 0.92);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 0.25s ease;
         }
 
         #lightbox.active {
@@ -469,106 +385,57 @@
             pointer-events: all;
         }
 
-        .lb-image-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            max-width: 90vw;
-            max-height: 90vh;
-        }
-
         #lbImg {
-            max-width: min(420px, 85vw);
-            max-height: 88vh;
+            max-width: min(440px, 88vw);
+            max-height: 86vh;
             object-fit: contain;
-            border-radius: 20px;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.7);
-            border: 1px solid rgba(255,255,255,0.08);
-            transform: scale(0.88);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: block;
+            border-radius: 16px;
         }
 
-        #lightbox.active #lbImg {
-            transform: scale(1);
-        }
-
-        /* Close button */
-        #lbClose {
+        #lbClose,
+        .lb-nav {
             position: fixed;
-            top: 1.5rem;
-            right: 1.5rem;
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: white;
-            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s ease, transform 0.2s ease;
-            backdrop-filter: blur(10px);
         }
 
-        #lbClose:hover {
-            background: var(--brand-color);
-            transform: scale(1.1) rotate(90deg);
-        }
-
-        /* Prev / Next */
-        .lb-nav {
-            position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.12);
-            color: white;
-            font-size: 1.1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease, transform 0.2s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .lb-nav:hover {
-            background: var(--brand-color);
-            transform: translateY(-50%) scale(1.1);
-        }
-
+        #lbClose { top: 1.5rem; right: 1.5rem; }
+        .lb-nav { top: 50%; transform: translateY(-50%); }
         #lbPrev { left: 1.2rem; }
         #lbNext { right: 1.2rem; }
-
-        /* Counter */
         #lbCounter {
             position: fixed;
-            bottom: 1.8rem;
+            bottom: 1.5rem;
             left: 50%;
             transform: translateX(-50%);
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem;
-            color: rgba(255,255,255,0.5);
-            letter-spacing: 2px;
-            background: rgba(255,255,255,0.05);
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            border: 1px solid rgba(255,255,255,0.08);
-            backdrop-filter: blur(10px);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
 
-        /* Cursor pointer on slides */
-        .screenshot-slide {
-            cursor: zoom-in;
+        @media (max-width: 960px) {
+            .case-grid,
+            .trio-grid {
+                grid-template-columns: 1fr;
+            }
         }
-        /* ======== END LIGHTBOX ======== */
+
+        @media (max-width: 640px) {
+            .project-hero-card {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            .case-section {
+                padding: 1.35rem;
+            }
+        }
     </style>
 </head>
 
@@ -576,421 +443,249 @@
     <div class="dynamic-bg" id="dynamicBg"></div>
     <div class="bg-overlay"></div>
 
-    <div id="main-scroll-container" data-scroll-container>
-        <header class="nav-container" data-scroll data-scroll-speed="-0.5">
-            <a href="index.html" class="back-btn">
-            <i class="fas fa-arrow-left"></i> Back to Portfolio
+    <header class="nav-container">
+        <a href="index.html#work" class="back-btn">
+            <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            <span>Back to Portfolio</span>
+        </a>
+        <a href="index.html#contactme" class="back-btn">
+            <i class="ri-mail-line" aria-hidden="true"></i>
+            <span>Contact</span>
         </a>
     </header>
 
-    <main class="project-details-wrapper">
-        <!-- Hero card -->
-        <section class="project-hero-card">
-            <div class="project-logo-box">
-                <img id="appLogo" src="" alt="App Logo">
+    <main class="case-study-wrapper">
+        <!-- Hero -->
+        <section class="project-hero-card" id="heroCard">
+            <div class="project-logo-box" id="logoBox">
+                <img id="appLogo" src="" alt="" />
             </div>
-            <div class="project-header-info">
-                <h1 class="project-title" id="appTitle">App Name</h1>
-                <p class="project-subtitle" id="appSubtitle">Subtitle</p>
-                <div class="project-links">
-                    <a id="playLink" href="#" target="_blank" class="store-btn">
-                        <i class="fab fa-google-play"></i> Play Store
-                    </a>
-                    <a id="appStoreLink" href="#" target="_blank" class="store-btn">
-                        <i class="fab fa-apple"></i> App Store
-                    </a>
+            <div>
+                <div class="case-meta-badges">
+                    <span class="meta-badge brand" id="projectType">Case Study</span>
+                    <span class="meta-badge" id="projectRole">Role</span>
+                    <span class="meta-badge" id="projectPlatforms">Platforms</span>
                 </div>
+                <h1 class="project-title" id="appTitle">Engineering Case Study</h1>
+                <p class="project-subtitle" id="appSubtitle"></p>
+                <div class="project-links" id="projectLinks"></div>
             </div>
         </section>
 
-        <!-- Grid Layout -->
-        <div class="project-content-grid">
-            <!-- Left Side -->
-            <div class="left-content">
-                <!-- Overview -->
-                <section class="content-section">
-                    <h2 class="section-title">Overview</h2>
-                    <p class="description-text" id="appOverview">Description</p>
+        <!-- Product Overview -->
+        <section class="case-section">
+            <h2 class="section-title">Product <span>Overview</span></h2>
+            <p class="body-text" id="appOverview"></p>
+        </section>
+
+        <!-- Challenge / Approach / Outcomes -->
+        <section class="trio-grid" aria-label="Challenge, approach, and outcomes">
+            <article class="trio-card">
+                <span class="trio-label">Technical Challenge</span>
+                <p class="body-text" id="appChallenges"></p>
+            </article>
+            <article class="trio-card">
+                <span class="trio-label">Engineering Approach</span>
+                <p class="body-text" id="appApproach"></p>
+            </article>
+            <article class="trio-card">
+                <span class="trio-label">Results &amp; Outcomes</span>
+                <ul class="case-list" id="appOutcomes"></ul>
+            </article>
+        </section>
+
+        <div class="case-grid">
+            <div class="case-column">
+                <section class="case-section">
+                    <h2 class="section-title">My Role &amp; <span>Responsibilities</span></h2>
+                    <ul class="case-list" id="appRoleList"></ul>
                 </section>
 
-                <!-- Screenshots Slider -->
-                <section class="content-section">
-                    <h2 class="section-title">App Screenshots</h2>
-                    <div class="slider-container">
-                        <div class="slider-track" id="screenshotsTrack">
-                            <!-- Dynamically loaded slides -->
-                        </div>
-                    </div>
+                <section class="case-section">
+                    <h2 class="section-title">Important Technical <span>Decisions</span></h2>
+                    <ul class="case-list" id="appDecisions"></ul>
                 </section>
 
-                <!-- Core Features -->
-                <section class="content-section">
-                    <h2 class="section-title">Key Features</h2>
-                    <div class="features-grid" id="featuresGrid">
-                        <!-- Dynamically loaded cards -->
-                    </div>
+                <section class="case-section">
+                    <h2 class="section-title">Implementation <span>Highlights</span></h2>
+                    <ul class="case-list" id="appHighlights"></ul>
+                </section>
+
+                <section class="case-section">
+                    <h2 class="section-title">Key <span>Learnings</span></h2>
+                    <ul class="case-list" id="appLearnings"></ul>
                 </section>
             </div>
 
-            <!-- Right Side -->
-            <div class="right-content">
-                <!-- Video Walkthrough Mockup -->
-                <section class="content-section" style="align-items: center;">
-                    <h2 class="section-title">Walkthrough Demo</h2>
-                    <div class="video-showcase-container">
-                        <div class="iphone-mockup">
-                            <div class="video-container" id="videoContainer">
-                                <!-- Video tag or GIF will load dynamically -->
-                            </div>
-                        </div>
-                    </div>
+            <div class="case-column">
+                <section class="case-section">
+                    <h2 class="section-title">Architecture <span>Overview</span></h2>
+                    <p class="body-text" id="appArchitecture"></p>
                 </section>
 
-                <!-- Tech Integration Breakdown -->
-                <section class="content-section">
-                    <h2 class="section-title">Tech Integrations</h2>
-                    <div class="tech-integration-specs" id="techIntegrationSpecs">
-                        <!-- Dynamically loaded items -->
-                    </div>
+                <section class="case-section">
+                    <h2 class="section-title">Technology <span>Stack</span></h2>
+                    <div class="tech-stack-list" id="techIntegrationSpecs"></div>
+                </section>
+
+                <section class="case-section" id="screenshotsSection">
+                    <h2 class="section-title">Product <span>Visuals</span></h2>
+                    <div class="screenshots-grid" id="screenshotsTrack"></div>
                 </section>
             </div>
         </div>
-    </main>
-    </div> <!-- End main-scroll-container -->
 
-    <!-- ===== LIGHTBOX ===== -->
-    <div id="lightbox">
+        <nav class="other-studies" aria-label="Browse other case studies">
+            <h2>Explore Other Case Studies</h2>
+            <div class="studies-chips" id="otherStudiesNav"></div>
+        </nav>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
         <button id="lbClose" aria-label="Close"><i class="fas fa-times"></i></button>
         <button class="lb-nav" id="lbPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-        <div class="lb-image-wrap">
-            <img id="lbImg" src="" alt="Screenshot preview" />
-        </div>
+        <img id="lbImg" src="" alt="Screenshot preview" />
         <button class="lb-nav" id="lbNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
         <div id="lbCounter">1 / 1</div>
     </div>
 
+    <script src="js/data.js"></script>
     <script>
-        const projectsData = {
-            kickscore: {
-                title: "KickScore - Live Companion",
-                subtitle: "Interactive live sports companion app",
-                logo: "./images/kickscore.png",
-                bannerColor: "linear-gradient(135deg, #071f11 0%, #152d21 50%, #0d1b15 100%)",
-                brandColor: "#00ff66",
-                playStore: "https://play.google.com/store/apps/details?id=com.app.kickscore&hl=en_IN",
-                appStore: "https://apps.apple.com/us/app/livescore-by-kickscore/id6754694311",
-                description: "KickScore is a premium, real-time companion application designed for football and basketball enthusiasts. It processes thousands of simultaneous event streams to serve accurate goal alerts, live lineups, custom player statistics, and detailed AI insights. Combining high performance with community social features, users can chat in live match channels and customize their personalized dashboards.",
-                video: "./images/kickscore_demo.gif", // Real sports score companion app walkthrough
-                screenshots: [
-                    "./images/kickscore.png",
-                    "./images/kickscore_demo.gif",
-                    "./images/kickscore.png"
-                ],
-                features: [
-                    { title: "Live Companion", desc: "Real-time updates, game tracking, lineups, and match notifications.", icon: "fa-trophy" },
-                    { title: "AI Predictions", desc: "Win probability calculators, expert predictions, and match analytics.", icon: "fa-brain" },
-                    { title: "Fan Chatrooms", desc: "Interactive global community chat rooms for live match discussions.", icon: "fa-comments" },
-                    { title: "Personalized Feed", desc: "Customized feed tracking your favorite teams and matches automatically.", icon: "fa-sliders" }
-                ],
-                techStack: [
-                    { name: "React Native Framework", desc: "Powers the cross-platform UI, rendering optimized native screen modules on both platforms." },
-                    { name: "Redux Toolkit State", desc: "Coordinates client state subscriptions, caching game rosters, user credentials, and match timelines." },
-                    { name: "Socket.io Streams", desc: "Provides persistent socket integrations to deliver instant event tickers, goals alerts, and messaging." },
-                    { name: "REST API Coordination", desc: "Pulls raw schedules, stats, and odds metrics from distributed API clusters." }
-                ]
-            },
-            veels: {
-                title: "Veels - Movies & Shows",
-                subtitle: "Premium entertainment streaming app",
-                logo: "./images/veels.png",
-                bannerColor: "linear-gradient(135deg, #1b0a2d 0%, #2b1347 50%, #10061d 100%)",
-                brandColor: "#bf55ec",
-                playStore: "https://play.google.com/store/apps/details?id=com.veelsappstreaming&hl=en",
-                appStore: "https://apps.apple.com/jp/app/veels/id6484162831?l=en-US",
-                description: "Veels is an elegant, media-centric streaming application supporting interactive previews, movie database listings, user profiles, and personalized catalog feeds. Fully responsive and built for high media concurrency, it delivers adaptive content modules, secure Firebase sessions, and responsive local storage caching.",
-                video: "./images/veels_demo.gif", // Real movies app showcase walkthrough
-                screenshots: [
-                    "./images/veels.png",
-                    "./images/veels_demo.gif",
-                    "./images/veels.png"
-                ],
-                features: [
-                    { title: "Premium Streaming", desc: "High-quality, lag-free streaming interface with adaptive layout dimensions.", icon: "fa-play" },
-                    { title: "Multi-Profile Control", desc: "Allows users to create, modify, and swap personalized profiles.", icon: "fa-users" },
-                    { title: "FCM Push Notifications", desc: "Immediate updates regarding newly added movies, updates, and watch lists.", icon: "fa-bell" },
-                    { title: "Firebase Authentication", desc: "Protects user data and manages fast social/email login workflows.", icon: "fa-user-lock" }
-                ],
-                techStack: [
-                    { name: "React Native Framework", desc: "Compiles directly to native controls for high performance movie previews." },
-                    { name: "Redux Toolkit State", desc: "Coordinates media configurations, user layouts, local settings, and state pipelines." },
-                    { name: "Firebase Services", desc: "Runs Firebase Authentication, Cloud Storage integration, and FCM push servers." },
-                    { name: "Node.js Middleware", desc: "Coordinates proxy token configurations, streaming authorizations, and billing details." }
-                ]
-            },
-            stationery: {
-                title: "Pawar Stationery",
-                subtitle: "Stationery & Photocopy services app",
-                logo: "./images/stationery.png",
-                bannerColor: "linear-gradient(135deg, #2a1b0a 0%, #3e2710 50%, #150d04 100%)",
-                brandColor: "#ff9933",
-                playStore: "https://play.google.com/store/apps/details?id=com.pawar.stationery&hl=en_IN",
-                appStore: "#",
-                description: "Pawar Photocopy & Stationery is a specialized Android application designed to streamline ordering stationery items and booking professional photocopy services. Featuring reverse-geocoding for automated delivery address completion via device GPS, real-time status notifications for order updates and flash sale countdowns via FCM, and secure database hosting using MongoDB Atlas.",
-                video: "./images/stationery.png",
-                screenshots: [
-                    "./images/stationery.png",
-                    "./images/stationery.png",
-                    "./images/stationery.png"
-                ],
-                features: [
-                    { title: "Smart GPS Filling", desc: "Auto-fill delivery locations utilizing device GPS coordinates and reverse-geocoding API services.", icon: "fa-location-dot" },
-                    { title: "Real-time Alerts", desc: "Instantly delivers order tracking status updates and flash deal countdown alerts using Firebase FCM.", icon: "fa-bell" },
-                    { title: "Offline Storage", desc: "Maintains local shopping carts and delivery details cache locally via AsyncStorage.", icon: "fa-database" },
-                    { title: "Direct WhatsApp", desc: "One-click connectivity to open customer chat threads and send digital receipts via WhatsApp.", icon: "fa-message" }
-                ],
-                techStack: [
-                    { name: "React Native Mobile", desc: "Constructs the cross-platform frontend interface delivering smooth layouts and high performance." },
-                    { name: "Node.js & Express API", desc: "Hosts robust, secure REST endpoints on Render to manage user registration and process cart checkout transactions." },
-                    { name: "MongoDB Database", desc: "Encrypts and stores structured records for user profiles, order history datasets, and catalog items." },
-                    { name: "Firebase Notifications", desc: "Powers the push alert server pipeline utilizing FCM to trigger system alerts and transaction banners." }
-                ]
-            }
-        };
+        (function () {
+            "use strict";
+            const caseStudies = window.PORTFOLIO_DATA?.caseStudies || {};
+            const params = new URLSearchParams(window.location.search);
+            const rawId = params.get("project") || "kickscore";
+            const projectId = caseStudies[rawId] ? rawId : "kickscore";
+            const data = caseStudies[projectId];
 
-        // Parse query string
-        const urlParams = new URLSearchParams(window.location.search);
-        const projectId = urlParams.get('project') || 'kickscore';
+            if (!data) return;
 
-        // Load project data
-        const data = projectsData[projectId];
+            document.title = `${data.title} — Case Study | Sagar Pawar`;
+            document.documentElement.style.setProperty("--brand-color", data.brandColor || "#956afa");
+            document.getElementById("dynamicBg").style.background = data.bannerColor;
 
-        if (data) {
-            // Apply theme styling
-            document.documentElement.style.setProperty('--brand-color', data.brandColor);
-            const dynamicBg = document.getElementById('dynamicBg');
-            dynamicBg.style.background = data.bannerColor;
-            dynamicBg.style.backgroundSize = "400% 400%";
-
-            // Set Header details
-            document.getElementById('appTitle').innerText = data.title;
-            document.getElementById('appSubtitle').innerText = data.subtitle;
-            document.getElementById('appLogo').src = data.logo;
-            document.getElementById('appOverview').innerText = data.description;
-            document.getElementById('playLink').href = data.playStore;
-            document.getElementById('appStoreLink').href = data.appStore;
-
-            // Load screenshots
-            const screenshotsTrack = document.getElementById('screenshotsTrack');
-            screenshotsTrack.innerHTML = '';
-            data.screenshots.forEach((src, idx) => {
-                const slide = document.createElement('div');
-                slide.className = 'screenshot-slide';
-                slide.innerHTML = `<img src="${src}" alt="Screenshot" />`;
-                slide.addEventListener('click', () => openLightbox(idx));
-                screenshotsTrack.appendChild(slide);
-            });
-
-            // Load Features
-            const featuresGrid = document.getElementById('featuresGrid');
-            featuresGrid.innerHTML = '';
-            data.features.forEach(feat => {
-                const card = document.createElement('div');
-                card.className = 'feature-card';
-                card.innerHTML = `
-                    <div class="feature-icon-box">
-                        <i class="fas ${feat.icon}"></i>
-                    </div>
-                    <h3 class="feature-card-title">${feat.title}</h3>
-                    <p class="feature-card-desc">${feat.desc}</p>
-                `;
-                featuresGrid.appendChild(card);
-            });
-
-            // Load Video Demo / Walkthrough
-            const videoContainer = document.getElementById('videoContainer');
-            if (data.video.endsWith('.mp4')) {
-                videoContainer.innerHTML = `<video src="${data.video}" autoplay loop muted></video>`;
+            const heroCard = document.getElementById("heroCard");
+            const logoBox = document.getElementById("logoBox");
+            const logoImg = document.getElementById("appLogo");
+            if (data.logo) {
+                logoImg.src = data.logo;
+                logoImg.alt = `${data.title} logo`;
             } else {
-                videoContainer.innerHTML = `<img src="${data.video}" alt="Walkthrough Demo" />`;
+                logoBox.style.display = "none";
+                heroCard.classList.add("no-logo");
             }
 
-            // Load Tech Specs
-            const techIntegrationSpecs = document.getElementById('techIntegrationSpecs');
-            techIntegrationSpecs.innerHTML = '';
-            data.techStack.forEach(spec => {
-                const item = document.createElement('div');
-                item.className = 'tech-spec-item';
-                item.innerHTML = `
-                    <span class="tech-spec-name">${spec.name}</span>
-                    <span class="tech-spec-desc">${spec.desc}</span>
-                `;
-                techIntegrationSpecs.appendChild(item);
-            });
-        }
+            document.getElementById("projectType").textContent = data.type;
+            document.getElementById("projectRole").textContent = data.role;
+            document.getElementById("projectPlatforms").textContent = data.platforms;
+            document.getElementById("appTitle").textContent = data.title;
+            document.getElementById("appSubtitle").textContent = data.subtitle;
+            document.getElementById("appOverview").textContent = data.overview;
+            document.getElementById("appChallenges").textContent = data.challenges;
+            document.getElementById("appApproach").textContent = data.approach;
+            document.getElementById("appArchitecture").textContent = data.architecture;
 
-        // ===== LIGHTBOX LOGIC =====
-        const lightbox   = document.getElementById('lightbox');
-        const lbImg      = document.getElementById('lbImg');
-        const lbClose    = document.getElementById('lbClose');
-        const lbPrev     = document.getElementById('lbPrev');
-        const lbNext     = document.getElementById('lbNext');
-        const lbCounter  = document.getElementById('lbCounter');
+            const linksEl = document.getElementById("projectLinks");
+            linksEl.innerHTML = (data.links || [])
+                .map(
+                    (lnk) => `
+                    <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="store-btn">
+                        <i class="${lnk.icon}" aria-hidden="true"></i>
+                        <span>${lnk.label}</span>
+                    </a>
+                `
+                )
+                .join("");
 
-        let lbImages = [];
-        let lbIndex  = 0;
-
-        function openLightbox(idx) {
-            // Collect all current screenshot src values
-            lbImages = Array.from(
-                document.querySelectorAll('#screenshotsTrack .screenshot-slide img')
-            ).map(img => img.src);
-            lbIndex = idx;
-            showLbImage();
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        function showLbImage() {
-            lbImg.style.opacity = '0';
-            lbImg.style.transform = 'scale(0.92)';
-            lbImg.src = lbImages[lbIndex];
-            lbImg.onload = () => {
-                lbImg.style.opacity = '1';
-                lbImg.style.transform = 'scale(1)';
-            };
-            // If already cached, onload may not fire — force it
-            if (lbImg.complete) {
-                lbImg.style.opacity = '1';
-                lbImg.style.transform = 'scale(1)';
+            function fillList(id, items) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = (items || []).map((item) => `<li>${item}</li>`).join("");
             }
-            lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
-        }
 
-        lbImg.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+            fillList("appOutcomes", data.outcomes);
+            fillList("appRoleList", data.myRole);
+            fillList("appDecisions", data.decisions);
+            fillList("appHighlights", data.highlights);
+            fillList("appLearnings", data.learnings);
 
-        lbClose.addEventListener('click', closeLightbox);
+            const techEl = document.getElementById("techIntegrationSpecs");
+            techEl.innerHTML = (data.techStack || [])
+                .map(
+                    (spec) => `
+                    <div class="tech-spec-item">
+                        <span class="tech-spec-name">${spec.name}</span>
+                        <span class="tech-spec-desc">${spec.desc}</span>
+                    </div>
+                `
+                )
+                .join("");
 
-        // Close on backdrop click (not on image itself)
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
+            const screenshotsSection = document.getElementById("screenshotsSection");
+            const track = document.getElementById("screenshotsTrack");
+            const shots = data.screenshots || [];
+            if (shots.length === 0) {
+                track.innerHTML = `<p class="body-text">Screenshots and media previews for this project are not publicly shared to respect product/client confidentiality.</p>`;
+            } else {
+                track.innerHTML = shots
+                    .map(
+                        (src, idx) => `
+                        <div class="screenshot-slide" data-idx="${idx}">
+                            <img src="${src}" loading="lazy" alt="${data.title} preview ${idx + 1}" />
+                        </div>
+                    `
+                    )
+                    .join("");
+            }
 
-        lbPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
-            showLbImage();
-        });
+            // Other Case Studies Navigation
+            const navEl = document.getElementById("otherStudiesNav");
+            const navIds = ["visualible", "kickscore", "veels", "joyvoy", "findshopeasily", "nk-two-wheelers", "focuslock"];
+            navEl.innerHTML = navIds
+                .filter((id) => caseStudies[id])
+                .map(
+                    (id) => `
+                    <a href="project-detail.html?project=${encodeURIComponent(id)}" class="study-link-chip ${id === projectId ? "is-current" : ""}">
+                        ${caseStudies[id].title}
+                    </a>
+                `
+                )
+                .join("");
 
-        lbNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            lbIndex = (lbIndex + 1) % lbImages.length;
-            showLbImage();
-        });
+            // Lightbox
+            const lightbox = document.getElementById("lightbox");
+            const lbImg = document.getElementById("lbImg");
+            const lbCounter = document.getElementById("lbCounter");
+            let lbIndex = 0;
 
-        // Keyboard: Esc = close, ArrowLeft/Right = navigate
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'Escape')     closeLightbox();
-            if (e.key === 'ArrowLeft')  { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; showLbImage(); }
-            if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbImages.length; showLbImage(); }
-        });
+            function showLb(idx) {
+                lbIndex = (idx + shots.length) % shots.length;
+                lbImg.src = shots[lbIndex];
+                lbCounter.textContent = `${lbIndex + 1} / ${shots.length}`;
+            }
 
-        // Touch swipe support
-        let touchStartX = 0;
-        lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-        lightbox.addEventListener('touchend', (e) => {
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) < 40) return;
-            if (dx < 0) { lbIndex = (lbIndex + 1) % lbImages.length; }
-            else        { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; }
-            showLbImage();
-        }, { passive: true });
-    </script>
-    
-    <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Locomotive Scroll -->
-    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
-    
-    <script>
-        // Initialize Locomotive Scroll + GSAP ScrollTrigger Integration
-        gsap.registerPlugin(ScrollTrigger);
-        
-        const scroller = new LocomotiveScroll({
-            el: document.querySelector('#main-scroll-container'),
-            smooth: true,
-            smartphone: { smooth: false },
-            tablet: { smooth: false },
-            multiplier: 1.0
-        });
-
-        scroller.on('scroll', ScrollTrigger.update);
-
-        ScrollTrigger.scrollerProxy('#main-scroll-container', {
-            scrollTop(value) {
-                return arguments.length ? scroller.scrollTo(value, 0, 0) : scroller.scroll.instance.scroll.y;
-            },
-            getBoundingClientRect() {
-                return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
-            },
-            pinType: document.querySelector('#main-scroll-container').style.transform ? "transform" : "fixed"
-        });
-
-        // Add Entrance Animations
-        if (window.innerWidth > 768) {
-            gsap.from('.project-hero-card', {
-                scrollTrigger: {
-                    trigger: '.project-hero-card',
-                    scroller: '#main-scroll-container',
-                    start: 'top 85%'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 0.8,
-                ease: 'power3.out'
-            });
-
-            gsap.utils.toArray('.content-section').forEach((section, i) => {
-                gsap.from(section, {
-                    scrollTrigger: {
-                        trigger: section,
-                        scroller: '#main-scroll-container',
-                        start: 'top 85%'
-                    },
-                    y: 40,
-                    opacity: 0,
-                    duration: 0.6,
-                    ease: 'power2.out',
-                    delay: i * 0.1
+            track.querySelectorAll(".screenshot-slide").forEach((slide) => {
+                slide.addEventListener("click", () => {
+                    showLb(parseInt(slide.dataset.idx, 10) || 0);
+                    lightbox.classList.add("active");
                 });
             });
-        }
 
-        // Use a ResizeObserver to instantly update Locomotive Scroll anytime DOM or images load
-        let resizeTimeout;
-        const resizeObserver = new ResizeObserver(() => {
-            scroller.update();
-            clearTimeout(resizeTimeout);
-            resizeTimeout = setTimeout(() => {
-                ScrollTrigger.refresh();
-            }, 100);
-        });
-        resizeObserver.observe(document.querySelector('#main-scroll-container'));
-
-        // Wait for all images to fully load as a final fallback
-        window.addEventListener('load', () => {
-            scroller.update();
-            ScrollTrigger.refresh();
-        });
-
-        ScrollTrigger.addEventListener('refresh', () => scroller.update());
-        ScrollTrigger.refresh();
+            document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("active"));
+            document.getElementById("lbPrev").addEventListener("click", () => showLb(lbIndex - 1));
+            document.getElementById("lbNext").addEventListener("click", () => showLb(lbIndex + 1));
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) lightbox.classList.remove("active");
+            });
+            document.addEventListener("keydown", (e) => {
+                if (!lightbox.classList.contains("active")) return;
+                if (e.key === "Escape") lightbox.classList.remove("active");
+                if (e.key === "ArrowLeft") showLb(lbIndex - 1);
+                if (e.key === "ArrowRight") showLb(lbIndex + 1);
+            });
+        })();
     </script>
 </body>
 

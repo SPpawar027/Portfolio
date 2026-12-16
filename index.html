@@ -4,136 +4,138 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!---FAVICON-->
     <link rel="icon" href="images/myimage.png" type="image/png" />
 
-    <title>Sagar Pawar</title>
+    <title>Sagar Pawar — Full-Stack Mobile &amp; Web Developer</title>
     <meta name="author" content="Sagar Pawar" />
-    <meta name="description" content="Hello!, I am Sagar Pawar, a Full Stack Cross-Platform Mobile App Developer specializing in React Native & Node.js." />
-    <meta name="keywords" content="Sagar Pawar,cv,Resume,React Native,Node.js,Mobile Developer,Cross-Platform Developer" />
+    <meta name="description" content="Sagar Pawar — Full-Stack Mobile &amp; Web Developer building production-ready React Native, Next.js, Node.js, and AWS applications from idea to production." />
+    <meta name="keywords" content="Sagar Pawar, Full-Stack Mobile & Web Developer, React Native, Next.js, Node.js, PostgreSQL, AWS, Docker, Portfolio" />
 
-    <!---STYLESHEET-->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sagar Pawar — Full-Stack Mobile &amp; Web Developer" />
+    <meta property="og:description" content="Building applications from idea to production. Mobile Engineering, Web Development, Backend Systems, Cloud Deployment &amp; AI-Assisted Engineering." />
+    <meta property="og:image" content="images/myimage.png" />
 
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
-    <!-- Locomotive Scroll CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/v2-sections.css" />
 
-    <!-- Scroll restoration fix: must run in <head> before any layout/scroll happens -->
+    <!-- Scroll restoration fix: run before layout/paint -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
-        // Zero out native scroll immediately — before DOM paint
         window.scrollTo(0, 0);
-    </script>
-</head>
-
-<body>
-
-    <script>
-        // Prevent FOUC / flash of preloader on reloads
-        // Using createElement instead of document.write() to avoid double-reload on live server
         if (sessionStorage.getItem('portfolio_visited') === 'true') {
             var s = document.createElement('style');
             s.textContent = '#PRELOADER { display: none !important; }';
             document.head.appendChild(s);
         }
     </script>
-    <!-----------PRELOADER------------>
-    <section id="PRELOADER">
+</head>
+
+<body>
+    <div id="scrollProgress" class="scroll-progress-bar" aria-hidden="true"></div>
+    <!-- PRELOADER -->
+    <section id="PRELOADER" aria-hidden="true">
         <div class="container-loader">
-            <div style="
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.5rem;
-          ">
+            <div class="loader-name-row">
                 <h1 class="loader1">Sagar</h1>
                 <h1 class="loader2">Pawar</h1>
             </div>
             <div class="loader">
-                <p style="font-family: 'Poppins', sans-serif">loading</p>
+                <p>loading</p>
                 <div class="words">
-                    <span class="word">buttons</span>
-                    <span class="word">forms</span>
-                    <span class="word">images</span>
-                    <span class="word">cards</span>
-                    <span class="word">buttons</span>
+                    <span class="word">systems</span>
+                    <span class="word">interfaces</span>
+                    <span class="word">apis</span>
+                    <span class="word">builds</span>
+                    <span class="word">systems</span>
                 </div>
             </div>
         </div>
     </section>
-    <!-----------PRELOADER COMPLETED------------>
 
-    <!-----------NAVBAR------------>
-    <div class="nav-body">
+    <!-- FLOATING NAVBAR -->
+    <nav class="nav-body" aria-label="Primary navigation">
         <div class="menu-indicator">Click Menu!</div>
         <div class="nav">
-            <input type="checkbox" />
+            <input type="checkbox" aria-label="Toggle navigation menu" />
             <span></span>
             <span></span>
-            <div style="font-family: 'besonda-regular'" class="menu">
-                <li><a href="#home">home</a></li>
-                <li><a href="#aboutme">about</a></li>
-                <li><a href="#experience">experience</a></li>
-                <li><a href="#skills">skills</a></li>
-                <li><a href="#projects">projects</a></li>
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#aboutme">About</a></li>
+                <li><a href="#capabilities">Build</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#skills">Toolkit</a></li>
+                <li><a href="#architecture">Systems</a></li>
+                <li><a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 <li><a href="#contactme">Contact</a></li>
-            </div>
+            </ul>
         </div>
-    </div>
-    <!-----------NAVBAR COMPLETED------------>
+    </nav>
 
-    <!-----------SOCIAL ICONS------------>
-    <div class="social-icons">
+    <!-- FLOATING SOCIAL ICONS -->
+    <aside class="social-icons" aria-label="Social links">
         <div class="buttons">
-            <button class="main-button">
-                <img src="/images/pikachu-pokemon.gif" loading="lazy" width="50px" />
+            <button type="button" class="main-button" aria-label="Toggle social links">
+                <img src="./images/pikachu-pokemon.gif" loading="lazy" width="50" height="50" alt="Quick social links" />
             </button>
-            <a href="mailto:itsxme.pawarsagar27000@gmail.com" class="gmail-button button">
-                <img src="/images/gmail image.svg" height="30" width="30" class="filter-si" />
+            <a href="mailto:pawarsagar27000@gmail.com" class="gmail-button button" aria-label="Email Sagar Pawar">
+                <img src="./images/gmail image.svg" height="30" width="30" class="filter-si" alt="Email" />
             </a>
-            <a href="https://github.com/SPpawar027" target="_blank" class="github-button button">
-                <img src="./images/github-svgrepo-com.svg" height="30" width="30" class="filter-si" />
+            <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer" class="github-button button" aria-label="GitHub profile">
+                <img src="./images/github-svgrepo-com.svg" height="30" width="30" class="filter-si" alt="GitHub" />
             </a>
-            <a href="https://www.instagram.com/sagar_pawar027/" target="_blank" class="instagram-button button">
-                <img src="/images/instagram-1-svgrepo-com.svg" height="30" width="30" class="filter-si" />
+            <a href="https://www.instagram.com/sagar_pawar027/" target="_blank" rel="noopener noreferrer" class="instagram-button button" aria-label="Instagram profile">
+                <img src="./images/instagram-1-svgrepo-com.svg" height="30" width="30" class="filter-si" alt="Instagram" />
             </a>
-            <a href="www.linkedin.com/in/sagar-pawar-844781250" target="_blank" class="linkedin-button button">
-                <img src="./images/linkedin-color-svgrepo-com.svg" height="30" width="30" class="filter-si" />
+            <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer" class="linkedin-button button" aria-label="LinkedIn profile">
+                <img src="./images/linkedin-color-svgrepo-com.svg" height="30" width="30" class="filter-si" alt="LinkedIn" />
             </a>
-            <a href="https://wa.me/9171478439" target="_blank" class="whatsapp-button button">
-                <img src="/images/WhatsApp.svg" height="30" width="30" class="filter-si" />
+            <a href="https://wa.me/9171478439" target="_blank" rel="noopener noreferrer" class="whatsapp-button button" aria-label="WhatsApp">
+                <img src="./images/WhatsApp.svg" height="30" width="30" class="filter-si" alt="WhatsApp" />
             </a>
-            <a href="https://x.com/home" target="_blank" class="twitter-button button">
-                <img src="/images/twitter-color-svgrepo-com.svg" height="30" width="30" class="filter-si" />
+            <a href="https://x.com/home" target="_blank" rel="noopener noreferrer" class="twitter-button button" aria-label="X / Twitter">
+                <img src="./images/twitter-color-svgrepo-com.svg" height="30" width="30" class="filter-si" alt="Twitter" />
             </a>
         </div>
-    </div>
+    </aside>
 
-    <!-----------SOCIAL ICONS COMPLETED------------>
-    <!----------PARTICLE JS START------------->
-
-    <!-- HERO: fixed background — stays behind everything -->
-    <div id="home" class="particle">
+    <!-- 1. HERO SECTION (Preserved Design) -->
+    <header id="home" class="particle">
         <div id="particles-js">
             <div class="hero-section" id="heroSection">
-                <h1 class="hero-title parallax-layer" data-depth="0.04" style="font-family: 'besonda-regular'">
+                <p class="hero-title parallax-layer" data-depth="0.04">
                     Hi There,
-                </h1>
-                <h1 class="hero-superTitle parallax-layer" data-depth="0.07" style="font-family: 'Walt Melody'">
+                </p>
+                <h1 class="hero-superTitle parallax-layer" data-depth="0.07">
                     I'm Sagar
-                    <span style="color: grey; font-family: 'Walt Melody'">Pawar</span>
+                    <span>Pawar</span>
                 </h1>
-                <div class="hero-title parallax-layer" data-depth="0.10">
-                    <span class="role" style="color: gray; font-family: 'besonda-regular'"></span>
+                <div class="hero-role-wrap parallax-layer" data-depth="0.10">
+                    <span class="role" aria-live="polite"></span>
+                </div>
+                <div class="hero-resume-actions">
+                    <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hero-btn-view">
+                        <i class="ri-eye-line" aria-hidden="true"></i>
+                        <span>View Resume</span>
+                    </a>
+                    <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="hero-btn-download">
+                        <i class="ri-download-2-line" aria-hidden="true"></i>
+                        <span>Download Resume</span>
+                    </a>
                 </div>
             </div>
         </div>
-        <!-- SCROLL DOWN INDICATOR -->
-        <div class="scroll-indicator" id="scrollIndicator">
+
+        <div class="scroll-indicator" id="scrollIndicator" aria-hidden="true">
             <span class="scroll-label">scroll</span>
             <div class="scroll-mouse">
                 <div class="scroll-wheel"></div>
@@ -143,1096 +145,354 @@
                 <span></span>
             </div>
         </div>
-        <!-- BLUR OVERLAY: driven by scroll progress -->
-        <div id="heroBlurOverlay"></div>
-    </div>
+        <div id="heroBlurOverlay" aria-hidden="true"></div>
+    </header>
 
-    <div data-scroll-container id="main-scroll-container">
-        <div class="hero-spacer"></div>
+    <main id="main-scroll-container">
+        <div class="hero-spacer" aria-hidden="true"></div>
 
-        <div id="aboutme" class="about-me">
-            <h1 class="head-me" style="font-family: 'CaveatBrush-Regular'; font-weight: 400">
-                About Me
-            </h1>
-            <div class="about-me-container">
-                <div class="about-me-container-left" data-scroll data-scroll-speed="-1">
-                    <div class="profile-img-frame">
-                        <img src="./images/myimage.png" loading="lazy" alt="Sagar Pawar" class="profile-img" />
+        <!-- 1B. PROFESSIONAL IDENTITY & INTRO -->
+        <section id="aboutme" class="about-me section-shell">
+            <div class="section-inner">
+                <div class="about-me-container">
+                    <div class="about-me-container-left reveal-on-scroll">
+                        <div class="profile-img-frame">
+                            <img src="./images/myimage.png" loading="lazy" alt="Sagar Pawar portrait" class="profile-img" width="480" height="540" />
+                        </div>
+                    </div>
+
+                    <div class="about-me-container-right reveal-on-scroll">
+                        <div id="availabilityBanner" class="availability-pill" hidden>
+                            <span class="availability-dot" aria-hidden="true"></span>
+                            <span id="availabilityText"></span>
+                        </div>
+
+                        <p class="identity-kicker">Full-Stack Mobile &amp; Web Developer</p>
+                        <h2 class="identity-headline">Building applications from idea to production.</h2>
+                        <p class="identity-pillars">
+                            Mobile Engineering · Web Development · Backend Systems · Cloud Deployment · AI-Assisted Engineering
+                        </p>
+
+                        <div class="identity-bio">
+                            <p>
+                                I'm Sagar Pawar, a software developer with nearly two years of industry experience building mobile and web applications. I work across frontend development, backend systems, databases and cloud deployment, with a focus on application performance, reliability and real-world problem-solving.
+                            </p>
+                            <p>
+                                I leverage AI-assisted development to improve productivity while maintaining a strong focus on engineering fundamentals, code quality and understanding the systems I build.
+                            </p>
+                        </div>
+
+                        <div class="recruiter-actions">
+                            <a href="#work" class="btn-primary-eng">
+                                <span>Explore My Work</span>
+                                <i class="ri-arrow-down-line" aria-hidden="true"></i>
+                            </a>
+                            <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-eng" title="View Sagar Pawar Resume">
+                                <i class="ri-eye-line" aria-hidden="true"></i>
+                                <span>View Resume</span>
+                            </a>
+                            <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="btn-ghost-eng" title="Download Sagar Pawar Resume PDF">
+                                <i class="ri-download-2-line" aria-hidden="true"></i>
+                                <span>Download PDF</span>
+                            </a>
+                            <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer" class="btn-ghost-eng">
+                                <i class="ri-github-fill" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer" class="btn-ghost-eng">
+                                <i class="ri-linkedin-box-fill" aria-hidden="true"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="#contactme" class="btn-ghost-eng">
+                                <i class="ri-mail-line" aria-hidden="true"></i>
+                                <span>Contact</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
-                <div class="about-me-container-right" data-scroll data-scroll-speed="1.5">
-                    <p class="head-desc" style="font-family: 'besonda-regular'">
-                        I am a Full Stack Cross-Platform Mobile Developer with <strong>1.5 years of professional experience</strong> specializing in React Native. I build production-ready, high-performance mobile applications and design scalable backend APIs with Node.js and Express. I am passionate about creating seamless user experiences and solving complex engineering problems. Let's build something amazing together!
-                    </p>
-                    <div class="about-me-btns">
-                        <a href="#contactme" style="all: unset">
-                            <button class="contact-btn">Contact Me</button>
-                        </a>
-                        <a href="./Sagarpawar" style="all: unset" title="Sagar Pawar Resume" target="_blank">
-                            <button class="resume-btn">
-                                <div>
-                                    <span>
-                                        <p>Resume</p>
-                                        &ensp;
-                                        <p>:)</p>
-                                    </span>
+            </div>
+        </section>
+
+        <!-- 2. ENGINEERING CAPABILITIES + AI-ERA ENGINEERING -->
+        <section id="capabilities" class="section-shell section-alt">
+            <div class="section-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2 class="head-title">What I Build</h2>
+                    <p class="section-subtitle">Practical engineering across mobile clients, web interfaces, backend APIs, and production infrastructure.</p>
+                </div>
+
+                <div id="capabilitiesGrid" class="capabilities-bento"></div>
+
+                <!-- Integrated Section 6: Engineering in the AI Era -->
+                <div class="ai-era-block reveal-on-scroll" id="ai-engineering">
+                    <div class="ai-era-header">
+                        <div>
+                            <span class="section-eyebrow">Engineering Judgment</span>
+                            <h3 class="ai-era-title">Engineering in the AI Era</h3>
+                            <p class="ai-era-statement"><em>AI accelerates development. Engineering fundamentals make it reliable.</em></p>
+                        </div>
+                        <div class="ai-tools-row" aria-label="AI-assisted tools used">
+                            <span class="ai-tools-label">Daily workflow assistants:</span>
+                            <div id="aiToolsBadges" class="ai-tools-badges"></div>
+                        </div>
+                    </div>
+
+                    <div id="aiWorkflow" class="ai-workflow" aria-label="Engineering workflow"></div>
+
+                    <ul id="aiPrinciples" class="ai-principles-grid"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SELECTED PROFESSIONAL WORK -->
+        <section id="work" class="section-shell">
+            <div class="section-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Company Team Contributions</span>
+                    <h2 class="head-title">Selected Professional Work</h2>
+                    <p class="section-subtitle"><em>Real-world applications, engineering challenges and production experiences.</em></p>
+                </div>
+
+                <div id="professionalWorkGrid" class="professional-work-list"></div>
+            </div>
+        </section>
+
+        <!-- 4. PROFESSIONAL EXPERIENCE -->
+        <section id="experience" class="section-shell section-alt">
+            <div class="section-inner narrow-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Career</span>
+                    <h2 class="head-title">Professional Experience</h2>
+                </div>
+
+                <div id="experienceList" class="experience-list-wrap"></div>
+            </div>
+        </section>
+
+        <!-- 5. MY ENGINEERING TOOLKIT -->
+        <section id="skills" class="section-shell">
+            <div class="section-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Technical Stack</span>
+                    <h2 class="head-title">My Engineering Toolkit</h2>
+                    <p class="section-subtitle">Grouped by how I build and ship software — distinguishing core daily expertise from hands-on production exposure.</p>
+                    <div class="toolkit-legend" aria-label="Proficiency legend">
+                        <span class="legend-item"><span class="legend-dot core"></span> Core Expertise</span>
+                        <span class="legend-item"><span class="legend-dot hands-on"></span> Hands-on Exposure</span>
+                    </div>
+                </div>
+
+                <div id="toolkitGrid" class="toolkit-grid"></div>
+            </div>
+        </section>
+
+        <!-- 6. BUILT OUT OF CURIOSITY — INDEPENDENT PROJECTS -->
+        <section id="curiosity" class="section-shell section-alt">
+            <div class="section-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Independent Products</span>
+                    <h2 class="head-title">Built Out of Curiosity</h2>
+                    <p class="section-subtitle"><em>Exploring ideas, solving real-world problems and learning by building.</em></p>
+                </div>
+
+                <div id="curiosityGrid" class="curiosity-layout"></div>
+            </div>
+        </section>
+
+        <!-- 7. ENGINEERING ARCHITECTURE SHOWCASE -->
+        <section id="architecture" class="section-shell">
+            <div class="section-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">System Architecture · FindShopEasily</span>
+                    <h2 class="head-title">How I Think About Systems</h2>
+                    <p class="section-subtitle"><em>Beyond the interface — understanding how applications work underneath.</em></p>
+                </div>
+
+                <div class="arch-workspace reveal-on-scroll">
+                    <div class="arch-diagram-panel">
+                        <div class="arch-legend-bar">
+                            <span class="arch-legend-title">Interactive Architecture Map — Click any component</span>
+                            <div class="arch-status-legend">
+                                <span class="status-chip implemented"><span class="dot"></span> Implemented</span>
+                                <span class="status-chip planned"><span class="dot"></span> Planned</span>
+                            </div>
+                        </div>
+
+                        <div id="architectureDiagram" class="arch-diagram-svg-wrap"></div>
+
+                        <div id="archInspector" class="arch-inspector" aria-live="polite">
+                            <div class="arch-inspector-header">
+                                <span id="archInspectorLayer" class="arch-inspector-layer">Select a node</span>
+                                <span id="archInspectorStatus" class="status-chip"></span>
+                            </div>
+                            <h3 id="archInspectorTitle" class="arch-inspector-title">Click or focus any component above</h3>
+                            <p id="archInspectorDesc" class="arch-inspector-desc">Inspect how FindShopEasily separates its client surfaces, REST API layer, PostgreSQL &amp; S3 storage, and Dockerized AWS EC2 infrastructure.</p>
+                        </div>
+                    </div>
+
+                    <div class="arch-decisions-panel">
+                        <h3 class="arch-decisions-heading">Selected Engineering Decisions</h3>
+                        <div id="architectureDecisions" class="arch-decisions-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CURRENTLY EXPLORING -->
+        <section id="exploring" class="section-shell section-alt">
+            <div class="section-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Continuous Learning</span>
+                    <h2 class="head-title">Currently Exploring</h2>
+                    <p class="section-subtitle"><em>Building deeper engineering knowledge, one concept at a time.</em></p>
+                </div>
+
+                <div id="exploringGrid" class="exploring-grid"></div>
+            </div>
+        </section>
+
+        <!-- 9. BEYOND ENGINEERING -->
+        <section id="beyond" class="section-shell">
+            <div class="section-inner narrow-inner">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-eyebrow">Personal</span>
+                    <h2 class="head-title">Beyond Engineering</h2>
+                </div>
+
+                <div id="beyondGrid" class="beyond-grid"></div>
+            </div>
+        </section>
+
+        <!-- 10. CONTACT & FOOTER -->
+        <section id="contactme" class="contact-section">
+            <div class="contact-me">
+                <div class="contact-card reveal-on-scroll">
+                    <div class="contact-form-side">
+                        <div class="contact-header">
+                            <h2 class="contact-me-head">Contact me</h2>
+                            <p class="contact-subhead">Open to engineering roles, product discussions, and collaborations.</p>
+                        </div>
+                        <form action="https://api.web3forms.com/submit" method="POST" class="modern-contact-form" id="contactForm">
+                            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <input type="text" name="FirstName" id="name" required autocomplete="given-name" />
+                                    <label for="name">First Name</label>
+                                    <span class="input-highlight"></span>
                                 </div>
-                                <div>
-                                    <span>
-                                        <p>Thanks</p>
-                                        &ensp;
-                                        <p>:D</p>
-                                    </span>
+                                <div class="input-group">
+                                    <input type="text" name="LastName" id="LastName" autocomplete="family-name" required />
+                                    <label for="LastName">Last Name</label>
+                                    <span class="input-highlight"></span>
+                                </div>
+                            </div>
+                            <div class="input-group full-width">
+                                <input type="email" name="Email" id="email" required autocomplete="email" />
+                                <label for="email">Email Address</label>
+                                <span class="input-highlight"></span>
+                            </div>
+                            <div class="input-group full-width">
+                                <textarea name="Message" id="Message" required></textarea>
+                                <label for="Message">Your Message</label>
+                                <span class="input-highlight"></span>
+                            </div>
+                            <button type="submit" class="submit-btn-modern">
+                                <span>Send Message</span>
+                                <div class="svg-wrapper">
+                                    <svg height="24" width="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M0 0h24v24H0z" fill="none"></path>
+                                        <path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z" fill="currentColor"></path>
+                                    </svg>
                                 </div>
                             </button>
-                        </a>
+                            <p id="formStatus" class="form-status-msg" aria-live="polite"></p>
+                        </form>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <!-----------ABOUT COMPLETED------------>
+                    <div class="contact-info-side">
+                        <div class="info-content">
+                            <h3 class="contact-me-text-head">Let's build something reliable.</h3>
+                            <p class="contact-me-text-desc">
+                                Reach out directly for full-time opportunities, technical interviews, or engineering collaborations.
+                            </p>
 
-        <!-----------EXPERIENCE START------------>
-        <div id="experience" class="experience-section">
-            <div class="experience-container">
-                <h1 class="head-title" style="font-family: 'CaveatBrush-Regular'; font-weight: 400">
-                    Experience
-                </h1>
-                
-                <div class="experience-card" data-scroll data-scroll-speed="1">
-                    <div class="exp-header">
-                        <div class="exp-role">
-                            <h2 style="font-family: 'Poppins', sans-serif;">React Native Developer</h2>
-                            <span class="exp-company">Ideal It Techno Pvt Ltd, Indore, MP</span>
-                        </div>
-                        <div class="exp-date">
-                            <span class="exp-badge">March 2025 - Present</span>
-                        </div>
-                    </div>
-                    <div class="exp-body">
-                        <ul class="exp-list">
-                            <li>Developed and maintained cross-platform React Native applications for Android and iOS, delivering production-ready features and bug fixes in an Agile environment.</li>
-                            <li>Integrated REST APIs, implemented state management using Redux and TanStack Query, and improved application responsiveness through efficient data fetching strategies.</li>
-                            <li>Optimized application performance using memoization (useMemo, useCallback), FlatList virtualization, lazy loading, and component-level rendering improvements.</li>
-                            <li>Collaborated with UI/UX designers, backend developers, and QA teams to deliver scalable features with high code quality and maintainability.</li>
-                            <li>Participated in release management, debugging production issues, and deploying mobile application updates through App Store and Google Play Store workflows.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-----------EXPERIENCE COMPLETED------------>
-
-        <!-----------SKILL START------------>
-        <div id="skills" class="skills">
-            <div class="skills-container">
-                <h1 class="head-title" style="font-family: 'CaveatBrush-Regular'; font-weight: 400">
-                    skills
-                </h1>
-                <div class="ds-skills">
-                    <div class="ds-skills-cp">
-                        <h1></h1>
-                        <!-- <div class="ds-skills-pl">
-              <div class="pl-container">
-                <iframe src="" class="json-viewer2" frameborder="0" loading="lazy"></iframe>
-              </div>
-            </div>-->
-                        <div class="ds-card-container">
-                            <!--- <div class="ds-card">
-                  <img src="" loading="lazy" class="card-img-top"alt="">
-                  <h5 class="card-title"></h5>
-                  <p class="card-text"> <span data-lc-acceptanceRate></span> <br>  <span data-lc-questions></span></p>
-                  <a href="" target="_blank" class="btn-2"></a>
-              </div>--->
-                        </div>
-                    </div>
-                </div>
-
-                <div class="dev-skills">
-                    <h1 style="font-weight: 800; text-align: center; margin-bottom: 0;" class="dev-title">
-                        Tech Stack & Development Tools
-                    </h1>
-                    <div class="skills-categories-container">
-                        
-                        <!-- Category 1: Mobile Development -->
-                        <div class="skills-category-card">
-                            <h3 class="category-title"><i class="fas fa-mobile-alt"></i> Mobile Development</h3>
-                            <div class="category-skills">
-                                <div class="skill-pill">
-                                    <img src="images/react.svg" alt="React Native" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">React Native</span>
-                                        <span class="skill-desc">iOS & Android mobile apps</span>
+                            <div class="contact-methods">
+                                <div class="method-item">
+                                    <div class="method-icon">
+                                        <i class="ri-phone-line" aria-hidden="true"></i>
                                     </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>React Native</strong>
-                                        <p>Allows building native iOS and Android apps using React. Compiles directly to native components, delivering high performance and a native user experience with a single codebase.</p>
+                                    <div class="method-details">
+                                        <span>Call Me</span>
+                                        <a href="tel:+919171478439">+91 9171478439</a>
                                     </div>
                                 </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/expoio/expoio-icon.svg" alt="Expo" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Expo</span>
-                                        <span class="skill-desc">Accelerated mobile builds</span>
+                                <div class="method-item">
+                                    <div class="method-icon">
+                                        <i class="ri-mail-line" aria-hidden="true"></i>
                                     </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Expo</strong>
-                                        <p>A framework and platform that simplifies React Native app development. Provides built-in APIs, instant preview via Expo Go, and easy cloud builds through EAS.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt="Redux" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Redux Toolkit</span>
-                                        <span class="skill-desc">Global state manager</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Redux Toolkit</strong>
-                                        <p>The official, opinionated toolset for efficient Redux development. Simplifies store setup, state mutations via Immer, and data fetching with RTK Query.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://raw.githubusercontent.com/pmndrs/zustand/main/docs/bear.jpg" alt="Zustand" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Zustand</span>
-                                        <span class="skill-desc">Lightweight state management</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Zustand</strong>
-                                        <p>A lightweight, fast, and scalable state management library. Uses hooks for clean state subscriptions without boilerplate, perfect for React Native apps.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://raw.githubusercontent.com/TanStack/query/main/media/emblem-light.svg" alt="TanStack Query" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">TanStack Query</span>
-                                        <span class="skill-desc">Server-state caching & sync</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>TanStack Query</strong>
-                                        <p>Powerful asynchronous state synchronization library. Handles caching, background updates, auto-refetching, and pagination out of the box.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/apple_xcode/apple_xcode-icon.svg" alt="Xcode" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Xcode</span>
-                                        <span class="skill-desc">iOS IDE & compiler tool</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Xcode</strong>
-                                        <p>Apple's official IDE. Used for compiling React Native iOS code, managing certificates, configuring plist files, and running iOS simulators.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="images/androidstudio.png" alt="Android Studio" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Android Studio</span>
-                                        <span class="skill-desc">Android IDE & compiler tool</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Android Studio</strong>
-                                        <p>Google's official IDE. Used to compile React Native Android applications, manage Gradle dependencies, configure XML manifests, and launch Android Emulators.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/apple_appstore/apple_appstore-icon.svg" alt="App Store Connect" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">App Store Connect</span>
-                                        <span class="skill-desc">iOS app publishing portal</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>App Store Connect</strong>
-                                        <p>Apple portal used to manage iOS app listings, distribute beta builds using TestFlight, configure app metadata, and handle App Store releases.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="images/playconsole.png" alt="Google Play Console" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Play Console</span>
-                                        <span class="skill-desc">Android app publishing portal</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Google Play Console</strong>
-                                        <p>Google developer portal used to manage Android application listings, push builds to release tracks, monitor app vitals, and handle reviews.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://img.icons8.com/color/96/appointment-reminders.png" alt="Push Notifications" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Push Notifications</span>
-                                        <span class="skill-desc">APNs & FCM integrations</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Push Notifications</strong>
-                                        <p>Sets up native messaging pathways using Apple Push Notification service (APNs) and Firebase Cloud Messaging (FCM) to trigger background/foreground user alerts.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://img.icons8.com/color/96/google-maps-new.png" alt="Map Integration" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Map Integration</span>
-                                        <span class="skill-desc">Google & Apple Maps</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Map Integration</strong>
-                                        <p>Integrates custom map components, markers, routing, and live geolocation updates using react-native-maps. Configures map styles and coordinates.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/socketio/socketio-icon.svg" alt="Socket Integration" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Socket Integration</span>
-                                        <span class="skill-desc">Real-time WebSocket client</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Socket Integration</strong>
-                                        <p>Sets up active full-duplex communication channels using Socket.io-client. Enables instant event streaming, real-time live chats, and instant state synchronization.</p>
+                                    <div class="method-details">
+                                        <span>Email Me</span>
+                                        <a href="mailto:pawarsagar27000@gmail.com">pawarsagar27000@gmail.com</a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Category 2: Web Development -->
-                        <div class="skills-category-card">
-                            <h3 class="category-title"><i class="fas fa-laptop-code"></i> Web Development</h3>
-                            <div class="category-skills">
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Next.js</span>
-                                        <span class="skill-desc">SEO-friendly web pages</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Next.js</strong>
-                                        <p>Production-grade React framework that enables hybrid static and server-side rendering, optimized SEO, routing, and fast load times for web applications.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Tailwind CSS</span>
-                                        <span class="skill-desc">Utility-first styling</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Tailwind CSS</strong>
-                                        <p>A utility-first CSS framework for rapid UI styling. Allows composing clean layouts directly in HTML/JSX with responsive classes.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">JavaScript</span>
-                                        <span class="skill-desc">Core programming logic</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>JavaScript</strong>
-                                        <p>The primary programming language of the web and hybrid mobile environments. Runs dynamic client-side logic and server execution via Node.js.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">TypeScript</span>
-                                        <span class="skill-desc">Static typing extension</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>TypeScript</strong>
-                                        <p>A typed superset of JavaScript that adds static types. Helps catch errors early in development, improves IDE autocomplete, and ensures scalable code.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 & CSS3" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">HTML5 & CSS3</span>
-                                        <span class="skill-desc">Semantic layouts & styling</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>HTML5 & CSS3</strong>
-                                        <p>Builds structured, semantic, responsive, and cross-browser compatible layouts using modern HTML5 elements and CSS3 flexbox/grid layout systems.</p>
-                                    </div>
+                            <div class="contact-resume-actions">
+                                <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-resume-btn primary">
+                                    <i class="ri-eye-line" aria-hidden="true"></i>
+                                    <span>View Resume</span>
+                                </a>
+                                <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="contact-resume-btn secondary">
+                                    <i class="ri-download-2-line" aria-hidden="true"></i>
+                                    <span>Download Resume</span>
+                                </a>
+                            </div>
+
+                            <div class="social-wrapper">
+                                <span>Connect</span>
+                                <div class="social-links-modern">
+                                    <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer" class="social-link-item github" aria-label="GitHub">
+                                        <img src="./images/github-svgrepo-com.svg" alt="GitHub" />
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer" class="social-link-item linkedin" aria-label="LinkedIn">
+                                        <img src="./images/linkedin-color-svgrepo-com.svg" alt="LinkedIn" />
+                                    </a>
+                                    <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="social-link-item resume-chip" aria-label="View Resume PDF">
+                                        <i class="ri-file-text-line" aria-hidden="true"></i>
+                                    </a>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Category 3: Backend & Databases -->
-                        <div class="skills-category-card">
-                            <h3 class="category-title"><i class="fas fa-server"></i> Backend & Databases</h3>
-                            <div class="category-skills">
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Node.js</span>
-                                        <span class="skill-desc">Server runtime environment</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Node.js</strong>
-                                        <p>An open-source, cross-platform JavaScript runtime. Executes JavaScript code outside the browser, powering fast, event-driven, and scalable backend services.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Express.js</span>
-                                        <span class="skill-desc">REST API framework</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Express.js</strong>
-                                        <p>A minimalist, fast web framework for Node.js. Used to structure backend applications, create API routes, handle middleware, and serve REST endpoints.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">MongoDB</span>
-                                        <span class="skill-desc">Flexible document store</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>MongoDB</strong>
-                                        <p>A document-based, distributed NoSQL database. Stores data in JSON-like documents, allowing flexible schemas that scale horizontally.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" alt="Firebase" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Firebase</span>
-                                        <span class="skill-desc">Auth, Firestore, FCM & analytics</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Firebase</strong>
-                                        <p>Google's mobile application platform. Powers user authentication, real-time Firestore database, push notifications (FCM), and crash reporting.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/json/json-icon.svg" alt="REST API" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">REST API</span>
-                                        <span class="skill-desc">Client-server integration</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>REST API</strong>
-                                        <p>Representational State Transfer API pattern. Defines structured endpoints for stateless communication and data exchange between client and server.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/stripe/stripe-icon.svg" alt="Stripe" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Stripe Payments</span>
-                                        <span class="skill-desc">Mobile checkout integrations</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Stripe Payments</strong>
-                                        <p>Leading financial services platform. Enables secure credit card processing, subscription management, Apple Pay, and Google Pay integrations.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/socketio/socketio-icon.svg" alt="Socket Integration" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Socket Integration</span>
-                                        <span class="skill-desc">Real-time WebSocket server</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Socket Integration</strong>
-                                        <p>Implements high-concurrency event-driven communication using Socket.io. Configures persistent client-server connections, dynamic room broadcasting, and payload streaming.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Redis</span>
-                                        <span class="skill-desc">In-memory caching & store</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Redis</strong>
-                                        <p>An open-source, in-memory data structure store used as a database, cache, and message broker. Speeds up backend response times through efficient caching.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Category 4: Workflow & DevOps -->
-                        <div class="skills-category-card">
-                            <h3 class="category-title"><i class="fas fa-tools"></i> Workflow & DevOps</h3>
-                            <div class="category-skills">
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Git & GitHub</span>
-                                        <span class="skill-desc">Version control & teamwork</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Git & GitHub</strong>
-                                        <p>Essential tools for codebase versioning and remote collaboration. Tracks history, handles branch merges, and integrates CI/CD workflows.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://fastlane.tools/assets/images/fastlane-logo-lockup.png" alt="Fastlane" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Fastlane</span>
-                                        <span class="skill-desc">Automated store deployment</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Fastlane</strong>
-                                        <p>Open-source tool that automates building and releasing mobile apps. Handles screenshots, code signing, and pushes beta/production builds to App Store & Google Play.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://stalliontech.io/logo-purple.png" alt="Stallion" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Stallion</span>
-                                        <span class="skill-desc">OTA updates & bundle delivery</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Stallion</strong>
-                                        <p>A cutting-edge OTA (Over-The-Air) update framework for React Native. Instantly pushes JS bundle updates to users without waiting for App Store/Play Store review.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Docker</span>
-                                        <span class="skill-desc">Containerization platform</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Docker</strong>
-                                        <p>Builds, ships, and runs applications as lightweight, self-sufficient containers. Ensures dev-to-prod environment consistency for Node.js backends.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">AWS</span>
-                                        <span class="skill-desc">Cloud hosting & infrastructure</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>AWS</strong>
-                                        <p>Amazon Web Services hosting. Configures EC2 compute instances, S3 media storage, and cloud networking components to scale backend applications.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/render.svg" alt="Render" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Render</span>
-                                        <span class="skill-desc">Cloud application hosting</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Render</strong>
-                                        <p>Modern cloud hosting platform. Automates continuous deployments from GitHub, manages SSL certificates, and hosts web apps and Node.js web services.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/vercel/vercel-icon.svg" alt="Vercel" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Vercel</span>
-                                        <span class="skill-desc">Frontend deployment platform</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Vercel</strong>
-                                        <p>Serverless hosting platform optimized for Next.js. Provides serverless functions, globally distributed edge network, and instant git deployments.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="GitLab" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">GitLab</span>
-                                        <span class="skill-desc">DevOps & CI/CD platform</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>GitLab</strong>
-                                        <p>DevOps platform combining git repository management, issue tracking, and automated CI/CD pipelines to build and deploy applications.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Category 5: Debugging & Performance -->
-                        <div class="skills-category-card">
-                            <h3 class="category-title"><i class="fas fa-bug"></i> Debugging & Performance</h3>
-                            <div class="category-skills">
-                                <div class="skill-pill">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" alt="Firebase Crashlytics" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Firebase Crashlytics</span>
-                                        <span class="skill-desc">Real-time app stability tracking</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Firebase Crashlytics</strong>
-                                        <p>A lightweight, realtime crash reporter that helps track, prioritize, and fix stability issues that erode app quality. Saves debugging time by grouping crashes and highlighting their root causes.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://www.vectorlogo.zone/logos/sentryio/sentryio-icon.svg" alt="Sentry" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Sentry</span>
-                                        <span class="skill-desc">Error monitoring & tracing</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Sentry</strong>
-                                        <p>Real-time error tracking and performance monitoring platform. Captures unhandled crashes, slow API calls, and transaction traces in mobile & backend apps.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="images/react.svg" alt="React Native DevTools" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">RN DevTools</span>
-                                        <span class="skill-desc">UI hierarchy & state inspector</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>React Native DevTools</strong>
-                                        <p>Core inspector tool for React Native components. Allows traversing the component tree, inspecting props/state, and debugging rendering issues in real-time.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="images/react.svg" alt="Profiler" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Profiler</span>
-                                        <span class="skill-desc">Performance & FPS tracking</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Profiler</strong>
-                                        <p>Measures the performance of React Native applications. Tracks component render durations, identifies unnecessary re-renders, and profiles memory allocations.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="images/react.svg" alt="React Native Debugger" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">RN Debugger</span>
-                                        <span class="skill-desc">Redux & UI inspector tool</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>React Native Debugger</strong>
-                                        <p>A standalone desktop app for debugging React Native apps. Integrates Redux DevTools, React Developer Tools, and JS debugging in a single interface.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Category 6: AI Engineering Tools -->
-                        <div class="skills-category-card">
-                            <h3 class="category-title"><i class="fas fa-brain"></i> AI Engineering Tools</h3>
-                            <div class="category-skills">
-                                <div class="skill-pill">
-                                    <img src="images/GoogleAntigravity.png" alt="Antigravity" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Antigravity</span>
-                                        <span class="skill-desc">DeepMind agentic assistant</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Antigravity AI</strong>
-                                        <p>Advanced agentic coding assistant developed by Google DeepMind. Specialized in complex codebase pair programming, autonomous edits, and system migrations.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://avatars.githubusercontent.com/u/168393437?s=200&v=4" alt="Windsurf" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Windsurf</span>
-                                        <span class="skill-desc">Agentic developer IDE</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Windsurf Editor</strong>
-                                        <p>Agentic IDE platform built for collaborative software development. Integrates deep semantic code search, live execution feedback, and multi-file editing.</p>
-                                    </div>
-                                </div>
-                                <div class="skill-pill">
-                                    <img src="https://avatars.githubusercontent.com/u/104929851?s=200&v=4" alt="Cursor" />
-                                    <div class="skill-info">
-                                        <span class="skill-name">Cursor</span>
-                                        <span class="skill-desc">AI-powered code editor</span>
-                                    </div>
-                                    <div class="skill-tooltip-detail">
-                                        <strong>Cursor Editor</strong>
-                                        <p>Next-generation editor built on VS Code. Features inline generation, codebase indexing, custom context integrations, and fast auto-completions.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
             </div>
-        </div>
-        <!-----------SKILL COMPLETED------------>
-    <!-----------PROJECT START------------>
+        </section>
 
-    <div id="projects" class="dev-projects">
-        <h1 class="head-title" style="font-family: 'CaveatBrush-Regular'; font-weight: 400">
-            Projects
-        </h1>
-        <div class="project-container">
-            <!-- KickScore - Live Sports App -->
-            <div class="project-box kickscore-box" data-scroll data-scroll-speed="1">
-                <div class="sn-left">
-                    <h2 class="project-box-title">KickScore - Live Scores</h2>
-                    <ul class="project-features">
-                        <li>Interactive live sports companion app published on Google Play & App Store</li>
-                        <li>Real-time football & basketball live scores, goal alerts, and lineups</li>
-                        <li>Smart match insights, win probability, and detailed AI predictions</li>
-                        <li>Interactive live chat rooms for global fan community discussions</li>
-                        <li>Custom "For You" personalized feeds based on favorite teams</li>
-                        <li>Seamless state management and REST API integrations (React Native)</li>
-                    </ul>
-                    <div class="tech-used-box">
-                        <h2 class="tech-used">Tech used</h2>
-                        <div class="tech-items">
-                            <img class="tech-img" loading="lazy" src="./images/react.svg" title="React Native" alt="React Native" />
-                            <img class="tech-img" loading="lazy" src="./images/Redux.webp" title="Redux Toolkit" alt="Redux" />
-                            <img class="tech-img" loading="lazy" src="./images/NodeJs.svg" title="Node.js" alt="Node" />
-                            <img class="tech-img" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" title="Firebase" alt="Firebase" />
-                        </div>
-                    </div>
-                    <div class="project-link-box">
-                        <a href="https://play.google.com/store/apps/details?id=com.app.kickscore&hl=en_IN" target="_blank" class="project-link">Google Play</a>
-                        <a href="https://apps.apple.com/us/app/livescore-by-kickscore/id6754694311" target="_blank" class="project-link">App Store</a>
-                        <a href="project-detail.html?project=kickscore" class="project-link details-link">View Details</a>
-                    </div>
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <strong>Sagar Pawar</strong>
+                    <span>Full-Stack Mobile &amp; Web Developer</span>
                 </div>
-                <div class="sn-right">
-                    <div class="project-logo-wrapper">
-                        <img src="./images/kickscore.png" loading="lazy" alt="KickScore App Logo" class="project-app-logo logo-static" />
-                        <img src="./images/kickscore_demo.gif" loading="lazy" alt="KickScore App Demo" class="project-app-logo logo-gif" />
-                    </div>
-                </div>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="#work">Work</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Toolkit</a>
+                    <a href="#architecture">Systems</a>
+                    <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+                    <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </nav>
+                <p class="footer-copy">&copy; <span id="footerYear"></span> Sagar Pawar. Built with vanilla HTML, CSS &amp; JavaScript.</p>
             </div>
+        </footer>
+    </main>
 
-            <!-- Veels - Live Mobile App -->
-            <div class="project-box veels-box" data-scroll data-scroll-speed="1">
-                <div class="sn-left">
-                    <h2 class="project-box-title">Veels - Movies & Shows</h2>
-                    <ul class="project-features">
-                        <li>Published Entertainment App on Google Play Store & iOS App Store</li>
-                        <li>High-quality media streaming with Picture-in-Picture (PiP) support</li>
-                        <li>Multi-user profile management with personalized content feeds</li>
-                        <li>Secure user verification and Firebase Authentication</li>
-                        <li>Real-time push notifications using Firebase Cloud Messaging (FCM)</li>
-                        <li>Optimized cross-platform performance built with React Native</li>
-                    </ul>
-                    <div class="tech-used-box">
-                        <h2 class="tech-used">Tech used</h2>
-                        <div class="tech-items">
-                            <img class="tech-img" loading="lazy" src="./images/react.svg" title="React Native" alt="React Native" />
-                            <img class="tech-img" loading="lazy" src="./images/Redux.webp" title="Redux Toolkit" alt="Redux" />
-                            <img class="tech-img" loading="lazy" src="./images/NodeJs.svg" title="Node.js" alt="Node" />
-                            <img class="tech-img" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" title="Firebase" alt="Firebase" />
-                        </div>
-                    </div>
-                    <div class="project-link-box">
-                        <a href="https://play.google.com/store/apps/details?id=com.veelsappstreaming&hl=en" target="_blank" class="project-link">Google Play</a>
-                        <a href="https://apps.apple.com/jp/app/veels/id6484162831?l=en-US" target="_blank" class="project-link">App Store</a>
-                        <a href="project-detail.html?project=veels" class="project-link details-link">View Details</a>
-                    </div>
-                </div>
-                <div class="sn-right">
-                    <div class="project-logo-wrapper">
-                        <img src="./images/veels.png" loading="lazy" alt="Veels App Logo" class="project-app-logo logo-static" />
-                        <img src="./images/veels_demo.gif" loading="lazy" alt="Veels App Demo" class="project-app-logo logo-gif" />
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pawar Photocopy & Stationery -->
-            <div class="project-box stationery-box" data-scroll data-scroll-speed="1">
-                <div class="sn-left">
-                    <h2 class="project-box-title">Pawar Stationery</h2>
-                    <ul class="project-features">
-                        <li>Published Stationery & Photocopy services app on Google Play Store</li>
-                        <li>Automated delivery address filling utilizing device GPS coordinates and reverse-geocoding</li>
-                        <li>Real-time order tracking notifications and promotional alerts powered by Firebase FCM</li>
-                        <li>Secure backend infrastructure built with Node.js, Express, and MongoDB</li>
-                        <li>Local cart caching and persistent draft details using AsyncStorage</li>
-                        <li>Direct support channels and receipt delivery integrated with WhatsApp</li>
-                    </ul>
-                    <div class="tech-used-box">
-                        <h2 class="tech-used">Tech used</h2>
-                        <div class="tech-items">
-                            <img class="tech-img" loading="lazy" src="./images/react.svg" title="React Native" alt="React Native" />
-                            <img class="tech-img" loading="lazy" src="./images/NodeJs.svg" title="Node.js" alt="Node" />
-                            <img class="tech-img" loading="lazy" src="./images/expressjs-ar21.svg" title="Express.js" alt="Express" />
-                            <img class="tech-img" loading="lazy" src="./images/mongodb-ar21.svg" title="MongoDB" alt="MongoDB" />
-                            <img class="tech-img" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" title="Firebase" alt="Firebase" />
-                        </div>
-                    </div>
-                    <div class="project-link-box">
-                        <a href="https://play.google.com/store/apps/details?id=com.pawar.stationery&hl=en_IN" target="_blank" class="project-link">Google Play</a>
-                        <a href="project-detail.html?project=stationery" class="project-link details-link">View Details</a>
-                    </div>
-                </div>
-                <div class="sn-right">
-                    <div class="project-logo-wrapper">
-                        <img src="./images/stationery.png" loading="lazy" alt="Pawar Stationery App Logo" class="project-app-logo logo-static" />
-                        <img src="./images/stationery.png" loading="lazy" alt="Pawar Stationery App Demo" class="project-app-logo logo-gif" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-----------OTHER PROJECT------------>
-    <section class="other-projects-section">
-        <div class="other-container">
-        <div class="item item-1">
-            <div class="content-overlay"></div>
-            <video class="content-image" preload="none" muted autoplay loop
-                src="https://res.cloudinary.com/dp8l8uxgr/video/upload/v1696918490/Personal%20Website%20Assets/Gifs/wa_yzux7l.mp4"></video>
-            <div class="content-details fadeIn-bottom">
-                <h3 class="content-title">🌤️ WeatherGo</h3>
-                <p class="content-text">
-                    React Native weather forecast application using OpenWeather API and mobile GPS coordinates tracking.
-                </p>
-                <div class="other-proj-btn-box">
-                    <button class="button-oth">
-                        <a href="#" target="_blank" class="text">Source Code</a>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Card 2: Focus Today -->
-        <div class="item item-2">
-            <div class="card-ui-mockup focus-app-mockup">
-                <div class="mockup-header">
-                    <span class="mockup-time">09:41</span>
-                    <div class="mockup-camera"></div>
-                    <span class="mockup-battery"><i class="fas fa-battery-three-quarters"></i></span>
-                </div>
-                <div class="mockup-body">
-                    <h4 class="mockup-title">Focus Today</h4>
-                    <div class="mockup-progress">
-                        <div class="progress-label">Task Progress</div>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar-fill" style="width: 75%;"></div>
-                        </div>
-                        <span class="progress-percent">75%</span>
-                    </div>
-                    <div class="mockup-task-list">
-                        <div class="mockup-task-item checked">
-                            <span class="task-checkbox"><i class="fas fa-check"></i></span>
-                            <span class="task-text">🚀 Build Portfolio Website</span>
-                        </div>
-                        <div class="mockup-task-item checked">
-                            <span class="task-checkbox"><i class="fas fa-check"></i></span>
-                            <span class="task-text">💡 Learn Locomotive Scroll</span>
-                        </div>
-                        <div class="mockup-task-item checked">
-                            <span class="task-checkbox"><i class="fas fa-check"></i></span>
-                            <span class="task-text">🎨 Add GSAP Animations</span>
-                        </div>
-                        <div class="mockup-task-item">
-                            <span class="task-checkbox"></span>
-                            <span class="task-text">📲 Connect Backend API</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="content-overlay"></div>
-            <div class="content-details fadeIn-bottom">
-                <h3 class="content-title">Focus Today</h3>
-                <p class="content-text">Zustand-powered task tracker with offline storage, local notifications, and clean UI.</p>
-                <div class="other-proj-btn-box">
-                    <button class="button-oth">
-                        <a href="https://focus-on-today-one.vercel.app/" target="_blank" class="text">Project Link</a>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 3: BioAuth Portal -->
-        <div class="item item-3">
-            <div class="card-ui-mockup security-app-mockup">
-                <div class="mockup-header">
-                    <span class="mockup-time">09:41</span>
-                    <div class="mockup-camera"></div>
-                    <span class="mockup-battery"><i class="fas fa-battery-three-quarters"></i></span>
-                </div>
-                <div class="mockup-body">
-                    <h4 class="mockup-title">BioAuth Security</h4>
-                    <div class="biometric-scanner-container">
-                        <div class="scanner-circle">
-                            <i class="fas fa-fingerprint"></i>
-                            <div class="scanner-line"></div>
-                        </div>
-                        <div class="scanner-status">Ready to Scan</div>
-                    </div>
-                    <div class="secure-badge">
-                        <i class="fas fa-shield-alt"></i> <span>256-bit Encrypted</span>
-                    </div>
-                </div>
-            </div>
-            <div class="content-overlay"></div>
-            <div class="content-details fadeIn-bottom">
-                <h3 class="content-title">🔐 BioAuth Portal</h3>
-                <p class="content-text">React Native biometric validation (FaceID/Fingerprint) with JWT authentication and Express API.</p>
-                <div class="other-proj-btn-box">
-                    <button class="button-oth">
-                        <a href="#" target="_blank" class="text">Source Code</a>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 4: Future Placeholder -->
-        <div class="item item-placeholder">
-            <div class="placeholder-card-content">
-                <div class="pulse-plus-container">
-                    <i class="fas fa-plus"></i>
-                </div>
-                <h4 class="placeholder-title">Next Masterpiece</h4>
-                <p class="placeholder-desc">Currently blueprinting a full-stack cross-platform app. Stay tuned!</p>
-                <span class="placeholder-badge">Coming Soon</span>
-            </div>
-        </div>
-        <!-- <div class="item item-4">
-        <div class="content-overlay"></div>
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>
-      </div>
-<div class="item item-5">
-        <div class="content-overlay"></div>
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>
-      </div> -->
-        <!-- <div class="item item-6">
-        <div class="content-overlay"></div>
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="item item-7">
-        <div class="content-overlay"></div>
-
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="item item-8">
-        <div class="content-overlay"></div>
-
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>
-      </div> -->
-        <!-- <div class="item item-9">
-        <div class="content-overlay"></div>
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="item item-10">
-        <div class="content-overlay"></div>
-        <video
-          class="content-image"
-          preload="none"
-          muted
-          autoplay
-          loop
-          src=""
-        ></video>
-        <div class="content-details fadeIn-bottom">
-          <h3 class="content-title"></h3>
-          <p class="content-text"></p>
-          <div class="other-proj-btn-box">
-            <button class="button-oth">
-              <a href="" target="_blank" class="text">Project Link</a>
-            </button>
-          </div>
-        </div>-->
-        </div>
-    </section>
-
-    <!-- FORM -->
-    <section id="contactme" class="contact-section">
-        <div class="contact-me">
-        <div class="contact-card">
-            <!-- Left Side: Form -->
-            <div class="contact-form-side">
-                <div class="contact-header">
-                    <h1 class="contact-me-head">Contact me</h1>
-                    <p class="contact-subhead">It's easy & fast.</p>
-                </div>
-                <form action="https://api.web3forms.com/submit" method="POST" class="modern-contact-form">
-                    <!-- TODO: Replace YOUR_ACCESS_KEY_HERE with the key you get from Web3Forms -->
-                    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-                    
-                    <div class="input-row">
-                        <div class="input-group">
-                            <input type="text" name="FirstName" id="name" required autocomplete="off" />
-                            <label for="name">First Name</label>
-                            <span class="input-highlight"></span>
-                        </div>
-                        <div class="input-group">
-                            <input type="text" name="LastName" id="LastName" autocomplete="off" required />
-                            <label for="LastName">Last Name</label>
-                            <span class="input-highlight"></span>
-                        </div>
-                    </div>
-                    <div class="input-group full-width">
-                        <input type="email" name="Email" id="email" required autocomplete="off" />
-                        <label for="email">Email Address</label>
-                        <span class="input-highlight"></span>
-                    </div>
-                    <div class="input-group full-width">
-                        <textarea name="Message" id="Message" required></textarea>
-                        <label for="Message">Your Message</label>
-                        <span class="input-highlight"></span>
-                    </div>
-                    <button type="submit" class="submit-btn-modern">
-                        <span>Send Message</span>
-                        <div class="svg-wrapper">
-                            <svg height="24" width="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M0 0h24v24H0z" fill="none"></path>
-                                <path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z" fill="currentColor"></path>
-                            </svg>
-                        </div>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Right Side: Info -->
-            <div class="contact-info-side">
-                <div class="info-content">
-                    <h2 class="contact-me-text-head">Let's talk about everything.</h2>
-                    <p class="contact-me-text-desc">
-                        Please share your details. Will look forward to hearing from you.❤️
-                    </p>
-                    
-                    <div class="contact-methods">
-                        <div class="method-item">
-                            <div class="method-icon">
-                                <i class="fas fa-phone-alt"></i>
-                            </div>
-                            <div class="method-details">
-                                <span>Call Me</span>
-                                <a href="tel:+917049761589">+91 9171478439</a>
-                            </div>
-                        </div>
-                        <div class="method-item">
-                            <div class="method-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="method-details">
-                                <span>Email Me</span>
-                                <a href="mailto:pawarsagar27000@gmail.com">pawarsagar27000@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="social-wrapper">
-                        <span>Follow Me</span>
-                        <div class="social-links-modern">
-                            <a href="https://github.com/SPpawar027" target="_blank" class="social-link-item github">
-                                <img src="./images/github-svgrepo-com.svg" alt="GitHub" />
-                            </a>
-                            <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" class="social-link-item linkedin">
-                                <img src="./images/linkedin-color-svgrepo-com.svg" alt="LinkedIn" />
-                            </a>
-                            <a href="https://www.instagram.com/sagar_pawar027/" target="_blank" class="social-link-item instagram">
-                                <img src="/images/instagram-1-svgrepo-com.svg" alt="Instagram" />
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- FORM -->
-
-    </div>
-    <!-----------PROJECT END------------>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Locomotive Scroll -->
-    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
-    <script src="script.js"></script>
-    <script src="https://kit.fontawesome.com/07f8f9c90c.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 
 </html>
