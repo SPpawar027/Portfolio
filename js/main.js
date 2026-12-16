@@ -1,6 +1,6 @@
 /**
  * Portfolio V2 — Main Application Script
- * Vanilla ES6+, IntersectionObserver animations, interactive architecture map,
+ * Vanilla ES6+, IntersectionObserver animations, interactive architecture flows,
  * and centralized data hydration from window.PORTFOLIO_DATA.
  */
 (function () {
@@ -32,13 +32,13 @@
 
         const hideLoader = () => {
             setTimeout(() => {
-                preloader.style.transition = "opacity 0.45s ease";
+                preloader.style.transition = "opacity 0.4s ease";
                 preloader.style.opacity = "0";
                 setTimeout(() => {
                     preloader.style.display = "none";
                     sessionStorage.setItem("portfolio_visited", "true");
-                }, 460);
-            }, 450);
+                }, 420);
+            }, 400);
         };
 
         if (document.readyState === "complete") {
@@ -49,11 +49,12 @@
     }
 
     /* ----------------------------------------------------------------------
-       2. HERO PARTICLES (Preserved visual identity)
+       2. HERO PARTICLES (Pauses when hero is scrolled out of view)
        ---------------------------------------------------------------------- */
     function initParticles() {
         const container = document.getElementById("particles-js");
-        if (!container) return;
+        const heroEl = document.getElementById("home");
+        if (!container || !heroEl) return;
 
         const canvas = document.createElement("canvas");
         canvas.id = "particles-canvas";
@@ -66,14 +67,18 @@
         let H = (canvas.height = container.offsetHeight || window.innerHeight);
 
         const isMobile = window.innerWidth <= 768;
-        const COUNT = isMobile ? 36 : 72;
-        const MAX_DIST = 190;
-        const MOUSE_RADIUS = 160;
-        const SPEED = 0.55;
+        const COUNT = isMobile ? 32 : 64;
+        const MAX_DIST = 185;
+        const MOUSE_RADIUS = 155;
+        const SPEED = 0.5;
         const mouse = { x: -9999, y: -9999 };
+
+        let heroVisible = true;
+        let rafId = null;
 
         if (!prefersReducedMotion) {
             window.addEventListener("mousemove", (e) => {
+                if (!heroVisible) return;
                 const rect = canvas.getBoundingClientRect();
                 mouse.x = e.clientX - rect.left;
                 mouse.y = e.clientY - rect.top;
@@ -104,9 +109,9 @@
                     this.vy += (dy / dist) * force;
                 }
                 const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-                if (speed > SPEED * 3.5) {
-                    this.vx = (this.vx / speed) * SPEED * 3.5;
-                    this.vy = (this.vy / speed) * SPEED * 3.5;
+                if (speed > SPEED * 3.2) {
+                    this.vx = (this.vx / speed) * SPEED * 3.2;
+                    this.vy = (this.vy / speed) * SPEED * 3.2;
                 }
                 this.x += this.vx;
                 this.y += this.vy;
@@ -123,19 +128,19 @@
             }
         }
 
-        let particles = [];
-        function seed() {
-            particles = Array.from({ length: COUNT }, () => new Particle());
-        }
-        seed();
+        let particles = Array.from({ length: COUNT }, () => new Particle());
 
         window.addEventListener("resize", () => {
             W = (canvas.width = container.offsetWidth || window.innerWidth);
             H = (canvas.height = container.offsetHeight || window.innerHeight);
-            seed();
+            particles = Array.from({ length: COUNT }, () => new Particle());
         });
 
         function drawFrame() {
+            if (!heroVisible && !prefersReducedMotion) {
+                rafId = null;
+                return;
+            }
             ctx.clearRect(0, 0, W, H);
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
@@ -157,10 +162,32 @@
                 }
                 particles[i].draw();
             }
-            if (!prefersReducedMotion) {
-                requestAnimationFrame(drawFrame);
+            if (!prefersReducedMotion && heroVisible) {
+                rafId = requestAnimationFrame(drawFrame);
             }
         }
+
+        // Pause canvas loop when user scrolls past the hero
+        window.addEventListener(
+            "scroll",
+            () => {
+                const isPastHero = (window.scrollY || window.pageYOffset) > window.innerHeight * 1.1;
+                if (isPastHero && heroVisible) {
+                    heroVisible = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                } else if (!isPastHero && !heroVisible) {
+                    heroVisible = true;
+                    if (!prefersReducedMotion && !rafId) {
+                        rafId = requestAnimationFrame(drawFrame);
+                    }
+                }
+            },
+            { passive: true }
+        );
+
         drawFrame();
     }
 
@@ -171,18 +198,18 @@
         const roleEl = document.querySelector(".role");
         if (roleEl && typeof window.Typed === "function") {
             if (prefersReducedMotion) {
-                roleEl.textContent = "Full-Stack Mobile & Web Developer";
+                roleEl.textContent = "React Native · Next.js · Node.js · PostgreSQL · AWS";
             } else {
                 new window.Typed(".role", {
                     strings: [
-                        "Full-Stack Mobile & Web Developer",
-                        "Building applications from idea to production",
-                        "React Native · Next.js · Node.js · PostgreSQL · AWS"
+                        "React Native · Next.js · Node.js · PostgreSQL · AWS",
+                        "Android · iOS · Web · Desktop Applications",
+                        "Idea → Architecture → Production"
                     ],
                     loop: true,
-                    typeSpeed: 65,
-                    backSpeed: 40,
-                    backDelay: 1400
+                    typeSpeed: 55,
+                    backSpeed: 35,
+                    backDelay: 1500
                 });
             }
         }
@@ -219,7 +246,7 @@
                 currentY += (targetY - currentY) * 0.08;
                 layers.forEach((layer) => {
                     const depth = parseFloat(layer.dataset.depth) || 0.05;
-                    layer.style.transform = `translate3d(${currentX * depth * 55}px, ${currentY * depth * 35}px, 0)`;
+                    layer.style.transform = `translate3d(${currentX * depth * 48}px, ${currentY * depth * 30}px, 0)`;
                 });
             }
             requestAnimationFrame(loop);
@@ -228,12 +255,16 @@
     }
 
     /* ----------------------------------------------------------------------
-       4. NATIVE SCROLL EFFECTS (Hero Blur + Scroll Indicator + Nav Close)
+       4. STICKY NAVIGATION & SCROLL PROGRESS
        ---------------------------------------------------------------------- */
-    function initScrollBehavior() {
+    function initScrollAndNav() {
         const heroOverlay = document.getElementById("heroBlurOverlay");
         const indicator = document.getElementById("scrollIndicator");
         const progressBar = document.getElementById("scrollProgress");
+        const stickyNav = document.getElementById("stickyNav");
+        const menuToggle = document.getElementById("stickyMenuToggle");
+        const navLinks = document.getElementById("stickyNavLinks");
+
         let ticking = false;
 
         function onScroll() {
@@ -245,6 +276,9 @@
                     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
                     const ratio = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
                     progressBar.style.transform = `scaleX(${ratio})`;
+                }
+                if (stickyNav) {
+                    stickyNav.classList.toggle("is-scrolled", y > 40);
                 }
                 if (indicator) {
                     indicator.classList.toggle("is-hidden", y > 80);
@@ -263,18 +297,23 @@
 
         window.addEventListener("scroll", onScroll, { passive: true });
 
-        // Close mobile floating menu when clicking a link
-        const menuCheckbox = document.querySelector('.nav input[type="checkbox"]');
-        document.querySelectorAll('.menu a[href^="#"]').forEach((link) => {
-            link.addEventListener("click", (e) => {
-                const href = link.getAttribute("href");
-                if (menuCheckbox) menuCheckbox.checked = false;
-                if (href === "#home") {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-                }
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = navLinks.classList.toggle("is-open");
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
             });
-        });
+
+            navLinks.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", (e) => {
+                    navLinks.classList.remove("is-open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    if (link.getAttribute("href") === "#home") {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+                    }
+                });
+            });
+        }
     }
 
     /* ----------------------------------------------------------------------
@@ -329,7 +368,6 @@
 
         const wfEl = document.getElementById("aiWorkflow");
         const prEl = document.getElementById("aiPrinciples");
-        const toolsEl = document.getElementById("aiToolsBadges");
         if (wfEl && DATA.aiEngineering) {
             wfEl.innerHTML = DATA.aiEngineering.workflow
                 .map(
@@ -346,50 +384,19 @@
         if (prEl && DATA.aiEngineering) {
             prEl.innerHTML = DATA.aiEngineering.principles.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
         }
-        if (toolsEl && DATA.aiEngineering) {
-            toolsEl.innerHTML = DATA.aiEngineering.tools
-                .map((t) => `<span class="ai-tool-chip">${escapeHtml(t)}</span>`)
-                .join("");
-        }
     }
 
     function buildProjectVisual(proj) {
         if (proj.image) {
-            const imgSrc = proj.demoImage || proj.image;
             return `
-                <div class="device-phone-frame">
-                    <img src="${escapeHtml(imgSrc)}" loading="lazy" alt="${escapeHtml(proj.name)} application preview" />
-                </div>
-            `;
-        }
-        if (proj.mockupType === "dashboard") {
-            return `
-                <div class="visual-placeholder-card" aria-label="${escapeHtml(proj.name)} admin and mobile workflow preview">
-                    <div class="placeholder-topbar">
-                        <div class="placeholder-dots"><span></span><span></span><span></span></div>
-                        <span class="placeholder-label">Web Admin &amp; Mobile</span>
-                    </div>
-                    <div class="placeholder-blocks">
-                        <div class="placeholder-block"><strong>Evaluation Workflows</strong><br />Conditional reader surveys</div>
-                        <div class="placeholder-block"><strong>Access &amp; Gifting</strong><br />Entitlement &amp; order rules</div>
-                        <div class="placeholder-block"><strong>Review Moderation</strong><br />Reader feedback queue</div>
-                        <div class="placeholder-block"><strong>Admin Config</strong><br />Catalog &amp; customer ops</div>
-                    </div>
-                </div>
+                <img src="${escapeHtml(proj.image)}" loading="lazy" alt="${escapeHtml(proj.name)} screenshot" class="pro-visual-img" />
             `;
         }
         return `
-            <div class="visual-placeholder-card" aria-label="${escapeHtml(proj.name)} mobile workflow preview">
-                <div class="placeholder-topbar">
-                    <div class="placeholder-dots"><span></span><span></span><span></span></div>
-                    <span class="placeholder-label">Android &amp; iOS Build</span>
-                </div>
-                <div class="placeholder-blocks">
-                    <div class="placeholder-block"><strong>Checkout Flow</strong><br />Multi-currency pricing</div>
-                    <div class="placeholder-block"><strong>State Persistence</strong><br />Reliable trip sessions</div>
-                    <div class="placeholder-block"><strong>Env Config</strong><br />Isolated staging/prod</div>
-                    <div class="placeholder-block"><strong>iOS Release</strong><br />TestFlight distribution</div>
-                </div>
+            <div class="visual-pending-card">
+                <i class="ri-image-line" aria-hidden="true"></i>
+                <strong>${escapeHtml(proj.name)}</strong>
+                <span>${escapeHtml(proj.mockupLabel || "Screenshot pending")}</span>
             </div>
         `;
     }
@@ -409,11 +416,9 @@
                     </div>
                     <h3 class="pro-title">${escapeHtml(proj.name)}</h3>
                     <p class="pro-summary">${escapeHtml(proj.summary)}</p>
-                    <p class="pro-role-label">My Contributions (${escapeHtml(proj.role)})</p>
                     <ul class="pro-contributions">
                         ${proj.contributions.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
                     </ul>
-                    <p class="pro-focus-note"><strong>Focus areas:</strong> ${escapeHtml(proj.focusAreas)}</p>
                     <div class="tech-pill-row">
                         ${proj.tech.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
                     </div>
@@ -455,7 +460,7 @@
                     <div class="exp-header">
                         <div class="exp-role">
                             <h3>${escapeHtml(exp.role)}</h3>
-                            <span class="exp-company">${escapeHtml(exp.company)}, ${escapeHtml(exp.location)}</span>
+                            <span class="exp-company">${escapeHtml(exp.company)} — ${escapeHtml(exp.location)}</span>
                         </div>
                         <div class="exp-date">
                             <span class="exp-badge">${escapeHtml(exp.displayRange)}</span>
@@ -539,15 +544,22 @@
 
     function renderArchitecture() {
         const diagram = document.getElementById("architectureDiagram");
+        const flowTabsEl = document.getElementById("archFlowTabs");
+        const flowDescEl = document.getElementById("archFlowDescription");
         const decisionsEl = document.getElementById("architectureDecisions");
         if (!diagram || !DATA?.architecture) return;
 
+        const arrowSvg = `
+            <div class="arch-flow-arrow" aria-hidden="true">
+                <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 1V13M10 13L5 8.5M10 13L15 8.5" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        `;
+
         const layersHtml = DATA.architecture.layers
             .map((layer, idx) => {
-                const arrow =
-                    idx < DATA.architecture.layers.length - 1
-                        ? `<div class="arch-flow-arrow" aria-hidden="true"><i class="ri-arrow-down-s-line"></i></div>`
-                        : "";
+                const arrow = idx < DATA.architecture.layers.length - 1 ? arrowSvg : "";
                 return `
                 <div class="arch-layer-box">
                     <div class="arch-layer-label">${escapeHtml(layer.label)}</div>
@@ -557,6 +569,7 @@
                                 (node) => `
                             <button type="button"
                                 class="arch-node-btn ${escapeHtml(node.status)}"
+                                data-id="${escapeHtml(node.id)}"
                                 data-layer="${escapeHtml(layer.label)}"
                                 data-name="${escapeHtml(node.name)}"
                                 data-status="${escapeHtml(node.status)}"
@@ -594,12 +607,44 @@
             }
         }
 
-        const buttons = diagram.querySelectorAll(".arch-node-btn");
-        buttons.forEach((btn) => {
+        const nodeButtons = diagram.querySelectorAll(".arch-node-btn");
+        nodeButtons.forEach((btn) => {
             btn.addEventListener("click", () => selectNode(btn));
-            btn.addEventListener("mouseenter", () => selectNode(btn));
         });
-        if (buttons.length > 0) selectNode(buttons[0]);
+        if (nodeButtons.length > 0) selectNode(nodeButtons[0]);
+
+        // Selectable Data Flows
+        if (flowTabsEl && DATA.architecture.flows) {
+            flowTabsEl.innerHTML = DATA.architecture.flows
+                .map(
+                    (flow, idx) => `
+                <button type="button" role="tab" class="arch-flow-tab ${idx === 0 ? "is-active" : ""}" data-flow="${escapeHtml(flow.id)}">
+                    ${escapeHtml(flow.label)}
+                </button>
+            `
+                )
+                .join("");
+
+            function selectFlow(flowId) {
+                const flow = DATA.architecture.flows.find((f) => f.id === flowId) || DATA.architecture.flows[0];
+                flowTabsEl.querySelectorAll(".arch-flow-tab").forEach((t) => {
+                    t.classList.toggle("is-active", t.dataset.flow === flow.id);
+                });
+                if (flowDescEl) flowDescEl.textContent = flow.description;
+                const activeSet = new Set(flow.activeNodes);
+                nodeButtons.forEach((btn) => {
+                    btn.classList.toggle("is-dimmed", !activeSet.has(btn.dataset.id));
+                });
+                const firstActive = Array.from(nodeButtons).find((btn) => activeSet.has(btn.dataset.id));
+                if (firstActive) selectNode(firstActive);
+            }
+
+            flowTabsEl.querySelectorAll(".arch-flow-tab").forEach((tab) => {
+                tab.addEventListener("click", () => selectFlow(tab.dataset.flow));
+            });
+
+            selectFlow(DATA.architecture.flows[0].id);
+        }
 
         if (decisionsEl && DATA.architecture.decisions) {
             decisionsEl.innerHTML = DATA.architecture.decisions
@@ -622,7 +667,6 @@
                 .map(
                     (item) => `
                 <article class="exploring-card reveal-on-scroll">
-                    <span class="exploring-tag">Learning Focus</span>
                     <h3>${escapeHtml(item.name)}</h3>
                     <p>${escapeHtml(item.note)}</p>
                 </article>
@@ -653,13 +697,12 @@
         const targets = document.querySelectorAll(".reveal-on-scroll");
         if (!targets.length) return;
 
-        // Assign subtle stagger within parent containers
         const parentCounters = new WeakMap();
         targets.forEach((el) => {
             const parent = el.parentElement;
-            const count = parent ? (parentCounters.get(parent) || 0) : 0;
+            const count = parent ? parentCounters.get(parent) || 0 : 0;
             if (parent) parentCounters.set(parent, count + 1);
-            el.style.setProperty("--reveal-delay", `${Math.min(count * 70, 280)}ms`);
+            el.style.setProperty("--reveal-delay", `${Math.min(count * 60, 240)}ms`);
         });
 
         if (prefersReducedMotion || !("IntersectionObserver" in window)) {
@@ -676,22 +719,19 @@
                     }
                 });
             },
-            { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+            { threshold: 0.08, rootMargin: "0px 0px -25px 0px" }
         );
 
         targets.forEach((el) => observer.observe(el));
 
-        // Interactive cursor spotlight on primary cards
-        if (!prefersReducedMotion) {
-            document.querySelectorAll(".capability-card, .pro-project-card, .curiosity-card").forEach((card) => {
-                card.classList.add("spotlight-card");
-                card.addEventListener("mousemove", (e) => {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-                    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-                });
+        document.querySelectorAll(".capability-card, .pro-project-card, .curiosity-card").forEach((card) => {
+            card.classList.add("spotlight-card");
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                card.style.setProperty("--my", `${e.clientY - rect.top}px`);
             });
-        }
+        });
     }
 
     /* ----------------------------------------------------------------------
@@ -730,14 +770,11 @@
         });
     }
 
-    /* ----------------------------------------------------------------------
-       INIT
-       ---------------------------------------------------------------------- */
     document.addEventListener("DOMContentLoaded", () => {
         initPreloader();
         initParticles();
         initHeroEffects();
-        initScrollBehavior();
+        initScrollAndNav();
 
         renderAvailability();
         renderCapabilities();

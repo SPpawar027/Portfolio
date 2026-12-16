@@ -8,16 +8,14 @@
 
     <title>Sagar Pawar — Full-Stack Mobile &amp; Web Developer</title>
     <meta name="author" content="Sagar Pawar" />
-    <meta name="description" content="Sagar Pawar — Full-Stack Mobile &amp; Web Developer building production-ready React Native, Next.js, Node.js, and AWS applications from idea to production." />
-    <meta name="keywords" content="Sagar Pawar, Full-Stack Mobile & Web Developer, React Native, Next.js, Node.js, PostgreSQL, AWS, Docker, Portfolio" />
+    <meta name="description" content="Sagar Pawar — Full-Stack Mobile &amp; Web Developer building mobile, web, desktop, and AWS-backed applications from idea to production." />
+    <meta name="keywords" content="Sagar Pawar, Full-Stack Mobile & Web Developer, React Native, Next.js, Node.js, Kotlin, PostgreSQL, AWS, Portfolio" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sagar Pawar — Full-Stack Mobile &amp; Web Developer" />
-    <meta property="og:description" content="Building applications from idea to production. Mobile Engineering, Web Development, Backend Systems, Cloud Deployment &amp; AI-Assisted Engineering." />
+    <meta property="og:description" content="Building mobile, web, desktop, and cloud-backed applications from idea to production." />
     <meta property="og:image" content="images/myimage.png" />
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -25,7 +23,6 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="css/v2-sections.css" />
 
-    <!-- Scroll restoration fix: run before layout/paint -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
@@ -41,6 +38,7 @@
 
 <body>
     <div id="scrollProgress" class="scroll-progress-bar" aria-hidden="true"></div>
+
     <!-- PRELOADER -->
     <section id="PRELOADER" aria-hidden="true">
         <div class="container-loader">
@@ -61,31 +59,36 @@
         </div>
     </section>
 
-    <!-- FLOATING NAVBAR -->
-    <nav class="nav-body" aria-label="Primary navigation">
-        <div class="menu-indicator">Click Menu!</div>
-        <div class="nav">
-            <input type="checkbox" aria-label="Toggle navigation menu" />
-            <span></span>
-            <span></span>
-            <ul class="menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#aboutme">About</a></li>
-                <li><a href="#capabilities">Build</a></li>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#skills">Toolkit</a></li>
-                <li><a href="#architecture">Systems</a></li>
-                <li><a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
-                <li><a href="#contactme">Contact</a></li>
-            </ul>
+    <!-- SUBTLE STICKY TOP NAVIGATION -->
+    <nav class="sticky-nav" id="stickyNav" aria-label="Primary navigation">
+        <div class="sticky-nav-inner">
+            <a href="#home" class="sticky-brand">Sagar<span>.</span></a>
+
+            <button type="button" class="sticky-menu-toggle" id="stickyMenuToggle" aria-expanded="false" aria-controls="stickyNavLinks" aria-label="Toggle navigation menu">
+                <i class="ri-menu-3-line" aria-hidden="true"></i>
+            </button>
+
+            <div class="sticky-nav-links" id="stickyNavLinks">
+                <a href="#aboutme">About</a>
+                <a href="#capabilities">Build</a>
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Toolkit</a>
+                <a href="#architecture">Systems</a>
+                <a href="#contactme">Contact</a>
+                <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="sticky-resume-link">
+                    <i class="ri-file-text-line" aria-hidden="true"></i>
+                    <span>Resume</span>
+                </a>
+            </div>
         </div>
     </nav>
 
-    <!-- FLOATING SOCIAL ICONS -->
-    <aside class="social-icons" aria-label="Social links">
+    <!-- FLOATING PIKACHU SOCIAL ICONS -->
+    <aside class="social-icons" aria-label="Quick social links">
         <div class="buttons">
             <button type="button" class="main-button" aria-label="Toggle social links">
-                <img src="./images/pikachu-pokemon.gif" loading="lazy" width="50" height="50" alt="Quick social links" />
+                <img src="./images/pikachu-pokemon.gif" loading="lazy" width="50" height="50" alt="Pikachu quick links" />
             </button>
             <a href="mailto:pawarsagar27000@gmail.com" class="gmail-button button" aria-label="Email Sagar Pawar">
                 <img src="./images/gmail image.svg" height="30" width="30" class="filter-si" alt="Email" />
@@ -108,7 +111,7 @@
         </div>
     </aside>
 
-    <!-- 1. HERO SECTION (Preserved Design) -->
+    <!-- 1. HERO SECTION (Preserved Visual Identity) -->
     <header id="home" class="particle">
         <div id="particles-js">
             <div class="hero-section" id="heroSection">
@@ -116,21 +119,35 @@
                     Hi There,
                 </p>
                 <h1 class="hero-superTitle parallax-layer" data-depth="0.07">
-                    I'm Sagar
-                    <span>Pawar</span>
+                    I'm Sagar <span>Pawar</span>
                 </h1>
+                <p class="hero-permanent-role parallax-layer" data-depth="0.08">
+                    Full-Stack Mobile &amp; Web Developer
+                </p>
                 <div class="hero-role-wrap parallax-layer" data-depth="0.10">
                     <span class="role" aria-live="polite"></span>
                 </div>
-                <div class="hero-resume-actions">
+
+                <div class="hero-actions-row">
+                    <a href="#work" class="hero-btn-primary">
+                        <span>Explore My Work</span>
+                        <i class="ri-arrow-down-line" aria-hidden="true"></i>
+                    </a>
                     <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hero-btn-view">
                         <i class="ri-eye-line" aria-hidden="true"></i>
                         <span>View Resume</span>
                     </a>
-                    <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="hero-btn-download">
-                        <i class="ri-download-2-line" aria-hidden="true"></i>
-                        <span>Download Resume</span>
-                    </a>
+                    <div class="hero-icon-group" aria-label="Quick profile links">
+                        <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer" class="hero-icon-btn" title="GitHub" aria-label="GitHub profile">
+                            <i class="ri-github-fill" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer" class="hero-icon-btn" title="LinkedIn" aria-label="LinkedIn profile">
+                            <i class="ri-linkedin-box-fill" aria-hidden="true"></i>
+                        </a>
+                        <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="hero-icon-btn" title="Download Resume PDF" aria-label="Download Resume PDF">
+                            <i class="ri-download-2-line" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -151,7 +168,7 @@
     <main id="main-scroll-container">
         <div class="hero-spacer" aria-hidden="true"></div>
 
-        <!-- 1B. PROFESSIONAL IDENTITY & INTRO -->
+        <!-- 2. ABOUT SECTION -->
         <section id="aboutme" class="about-me section-shell">
             <div class="section-inner">
                 <div class="about-me-container">
@@ -167,45 +184,21 @@
                             <span id="availabilityText"></span>
                         </div>
 
-                        <p class="identity-kicker">Full-Stack Mobile &amp; Web Developer</p>
+                        <p class="identity-kicker">About</p>
                         <h2 class="identity-headline">Building applications from idea to production.</h2>
-                        <p class="identity-pillars">
-                            Mobile Engineering · Web Development · Backend Systems · Cloud Deployment · AI-Assisted Engineering
+
+                        <p class="identity-bio-single">
+                            I'm Sagar Pawar, a Full-Stack Software Developer with nearly two years of experience building and maintaining mobile, web, and desktop applications across React Native, React.js, Next.js, Node.js, PostgreSQL, and AWS. I focus on application performance, startup time, native integrations, and diagnosing production issues across the stack.
                         </p>
 
-                        <div class="identity-bio">
-                            <p>
-                                I'm Sagar Pawar, a software developer with nearly two years of industry experience building mobile and web applications. I work across frontend development, backend systems, databases and cloud deployment, with a focus on application performance, reliability and real-world problem-solving.
-                            </p>
-                            <p>
-                                I leverage AI-assisted development to improve productivity while maintaining a strong focus on engineering fundamentals, code quality and understanding the systems I build.
-                            </p>
-                        </div>
-
-                        <div class="recruiter-actions">
-                            <a href="#work" class="btn-primary-eng">
-                                <span>Explore My Work</span>
-                                <i class="ri-arrow-down-line" aria-hidden="true"></i>
-                            </a>
-                            <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-eng" title="View Sagar Pawar Resume">
-                                <i class="ri-eye-line" aria-hidden="true"></i>
-                                <span>View Resume</span>
-                            </a>
-                            <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="btn-ghost-eng" title="Download Sagar Pawar Resume PDF">
-                                <i class="ri-download-2-line" aria-hidden="true"></i>
-                                <span>Download PDF</span>
-                            </a>
-                            <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer" class="btn-ghost-eng">
-                                <i class="ri-github-fill" aria-hidden="true"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer" class="btn-ghost-eng">
-                                <i class="ri-linkedin-box-fill" aria-hidden="true"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                            <a href="#contactme" class="btn-ghost-eng">
+                        <div class="about-compact-links">
+                            <a href="#contactme" class="btn-primary-eng">
                                 <i class="ri-mail-line" aria-hidden="true"></i>
-                                <span>Contact</span>
+                                <span>Get in Touch</span>
+                            </a>
+                            <a href="#experience" class="btn-ghost-eng">
+                                <span>Experience</span>
+                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
@@ -213,28 +206,23 @@
             </div>
         </section>
 
-        <!-- 2. ENGINEERING CAPABILITIES + AI-ERA ENGINEERING -->
+        <!-- 3. WHAT I BUILD + 4. ENGINEERING IN THE AI ERA -->
         <section id="capabilities" class="section-shell section-alt">
             <div class="section-inner">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-eyebrow">Capabilities</span>
                     <h2 class="head-title">What I Build</h2>
-                    <p class="section-subtitle">Practical engineering across mobile clients, web interfaces, backend APIs, and production infrastructure.</p>
                 </div>
 
                 <div id="capabilitiesGrid" class="capabilities-bento"></div>
 
-                <!-- Integrated Section 6: Engineering in the AI Era -->
+                <!-- 4. Engineering in the AI Era -->
                 <div class="ai-era-block reveal-on-scroll" id="ai-engineering">
                     <div class="ai-era-header">
                         <div>
-                            <span class="section-eyebrow">Engineering Judgment</span>
+                            <span class="section-eyebrow">Engineering Approach</span>
                             <h3 class="ai-era-title">Engineering in the AI Era</h3>
-                            <p class="ai-era-statement"><em>AI accelerates development. Engineering fundamentals make it reliable.</em></p>
-                        </div>
-                        <div class="ai-tools-row" aria-label="AI-assisted tools used">
-                            <span class="ai-tools-label">Daily workflow assistants:</span>
-                            <div id="aiToolsBadges" class="ai-tools-badges"></div>
+                            <p class="ai-era-statement">Build with AI. Think like an engineer.</p>
                         </div>
                     </div>
 
@@ -245,20 +233,20 @@
             </div>
         </section>
 
-        <!-- 3. SELECTED PROFESSIONAL WORK -->
+        <!-- 5. SELECTED PROFESSIONAL WORK -->
         <section id="work" class="section-shell">
             <div class="section-inner">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-eyebrow">Company Team Contributions</span>
+                    <span class="section-eyebrow">Production Experience</span>
                     <h2 class="head-title">Selected Professional Work</h2>
-                    <p class="section-subtitle"><em>Real-world applications, engineering challenges and production experiences.</em></p>
+                    <p class="section-subtitle">Real-world applications, engineering challenges, and production experiences.</p>
                 </div>
 
                 <div id="professionalWorkGrid" class="professional-work-list"></div>
             </div>
         </section>
 
-        <!-- 4. PROFESSIONAL EXPERIENCE -->
+        <!-- 6. PROFESSIONAL EXPERIENCE -->
         <section id="experience" class="section-shell section-alt">
             <div class="section-inner narrow-inner">
                 <div class="section-header reveal-on-scroll">
@@ -270,13 +258,12 @@
             </div>
         </section>
 
-        <!-- 5. MY ENGINEERING TOOLKIT -->
+        <!-- 7. ENGINEERING TOOLKIT -->
         <section id="skills" class="section-shell">
             <div class="section-inner">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-eyebrow">Technical Stack</span>
                     <h2 class="head-title">My Engineering Toolkit</h2>
-                    <p class="section-subtitle">Grouped by how I build and ship software — distinguishing core daily expertise from hands-on production exposure.</p>
                     <div class="toolkit-legend" aria-label="Proficiency legend">
                         <span class="legend-item"><span class="legend-dot core"></span> Core Expertise</span>
                         <span class="legend-item"><span class="legend-dot hands-on"></span> Hands-on Exposure</span>
@@ -287,37 +274,39 @@
             </div>
         </section>
 
-        <!-- 6. BUILT OUT OF CURIOSITY — INDEPENDENT PROJECTS -->
+        <!-- 8. BUILT OUT OF CURIOSITY -->
         <section id="curiosity" class="section-shell section-alt">
             <div class="section-inner">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-eyebrow">Independent Products</span>
                     <h2 class="head-title">Built Out of Curiosity</h2>
-                    <p class="section-subtitle"><em>Exploring ideas, solving real-world problems and learning by building.</em></p>
+                    <p class="section-subtitle">Exploring ideas, solving real-world problems and learning by building.</p>
                 </div>
 
                 <div id="curiosityGrid" class="curiosity-layout"></div>
             </div>
         </section>
 
-        <!-- 7. ENGINEERING ARCHITECTURE SHOWCASE -->
+        <!-- 9. SYSTEM ARCHITECTURE -->
         <section id="architecture" class="section-shell">
             <div class="section-inner">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-eyebrow">System Architecture · FindShopEasily</span>
                     <h2 class="head-title">How I Think About Systems</h2>
-                    <p class="section-subtitle"><em>Beyond the interface — understanding how applications work underneath.</em></p>
+                    <p class="section-subtitle">Beyond the interface — understanding how applications work underneath.</p>
                 </div>
 
                 <div class="arch-workspace reveal-on-scroll">
                     <div class="arch-diagram-panel">
                         <div class="arch-legend-bar">
-                            <span class="arch-legend-title">Interactive Architecture Map — Click any component</span>
+                            <div id="archFlowTabs" class="arch-flow-tabs" role="tablist" aria-label="Architecture data flows"></div>
                             <div class="arch-status-legend">
                                 <span class="status-chip implemented"><span class="dot"></span> Implemented</span>
                                 <span class="status-chip planned"><span class="dot"></span> Planned</span>
                             </div>
                         </div>
+
+                        <p id="archFlowDescription" class="arch-flow-desc"></p>
 
                         <div id="architectureDiagram" class="arch-diagram-svg-wrap"></div>
 
@@ -326,36 +315,35 @@
                                 <span id="archInspectorLayer" class="arch-inspector-layer">Select a node</span>
                                 <span id="archInspectorStatus" class="status-chip"></span>
                             </div>
-                            <h3 id="archInspectorTitle" class="arch-inspector-title">Click or focus any component above</h3>
-                            <p id="archInspectorDesc" class="arch-inspector-desc">Inspect how FindShopEasily separates its client surfaces, REST API layer, PostgreSQL &amp; S3 storage, and Dockerized AWS EC2 infrastructure.</p>
+                            <h3 id="archInspectorTitle" class="arch-inspector-title">Click any component above</h3>
+                            <p id="archInspectorDesc" class="arch-inspector-desc"></p>
                         </div>
                     </div>
 
                     <div class="arch-decisions-panel">
-                        <h3 class="arch-decisions-heading">Selected Engineering Decisions</h3>
+                        <h3 class="arch-decisions-heading">Key Engineering Decisions</h3>
                         <div id="architectureDecisions" class="arch-decisions-list"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 8. CURRENTLY EXPLORING -->
-        <section id="exploring" class="section-shell section-alt">
+        <!-- 10. CURRENTLY EXPLORING -->
+        <section id="exploring" class="section-shell section-alt compact-section">
             <div class="section-inner">
-                <div class="section-header reveal-on-scroll">
+                <div class="section-header compact-header reveal-on-scroll">
                     <span class="section-eyebrow">Continuous Learning</span>
                     <h2 class="head-title">Currently Exploring</h2>
-                    <p class="section-subtitle"><em>Building deeper engineering knowledge, one concept at a time.</em></p>
                 </div>
 
-                <div id="exploringGrid" class="exploring-grid"></div>
+                <div id="exploringGrid" class="exploring-strip"></div>
             </div>
         </section>
 
-        <!-- 9. BEYOND ENGINEERING -->
-        <section id="beyond" class="section-shell">
+        <!-- 11. BEYOND ENGINEERING -->
+        <section id="beyond" class="section-shell compact-section">
             <div class="section-inner narrow-inner">
-                <div class="section-header reveal-on-scroll">
+                <div class="section-header compact-header reveal-on-scroll">
                     <span class="section-eyebrow">Personal</span>
                     <h2 class="head-title">Beyond Engineering</h2>
                 </div>
@@ -364,14 +352,14 @@
             </div>
         </section>
 
-        <!-- 10. CONTACT & FOOTER -->
+        <!-- 12. CONTACT & FOOTER -->
         <section id="contactme" class="contact-section">
             <div class="contact-me">
                 <div class="contact-card reveal-on-scroll">
                     <div class="contact-form-side">
                         <div class="contact-header">
                             <h2 class="contact-me-head">Contact me</h2>
-                            <p class="contact-subhead">Open to engineering roles, product discussions, and collaborations.</p>
+                            <p class="contact-subhead">Open to engineering roles, technical interviews, and product collaborations.</p>
                         </div>
                         <form action="https://api.web3forms.com/submit" method="POST" class="modern-contact-form" id="contactForm">
                             <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
@@ -415,7 +403,7 @@
                         <div class="info-content">
                             <h3 class="contact-me-text-head">Let's build something reliable.</h3>
                             <p class="contact-me-text-desc">
-                                Reach out directly for full-time opportunities, technical interviews, or engineering collaborations.
+                                Reach out directly via email, phone, or grab my resume below.
                             </p>
 
                             <div class="contact-methods">
@@ -424,7 +412,7 @@
                                         <i class="ri-phone-line" aria-hidden="true"></i>
                                     </div>
                                     <div class="method-details">
-                                        <span>Call Me</span>
+                                        <span>Call</span>
                                         <a href="tel:+919171478439">+91 9171478439</a>
                                     </div>
                                 </div>
@@ -433,7 +421,7 @@
                                         <i class="ri-mail-line" aria-hidden="true"></i>
                                     </div>
                                     <div class="method-details">
-                                        <span>Email Me</span>
+                                        <span>Email</span>
                                         <a href="mailto:pawarsagar27000@gmail.com">pawarsagar27000@gmail.com</a>
                                     </div>
                                 </div>
@@ -446,7 +434,7 @@
                                 </a>
                                 <a href="./assets/resume/Sagar_Pawar_Resume.pdf" download="Sagar_Pawar_Resume.pdf" class="contact-resume-btn secondary">
                                     <i class="ri-download-2-line" aria-hidden="true"></i>
-                                    <span>Download Resume</span>
+                                    <span>Download PDF</span>
                                 </a>
                             </div>
 
@@ -454,13 +442,10 @@
                                 <span>Connect</span>
                                 <div class="social-links-modern">
                                     <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer" class="social-link-item github" aria-label="GitHub">
-                                        <img src="./images/github-svgrepo-com.svg" alt="GitHub" />
+                                        <img src="./images/github-svgrepo-com.svg" alt="GitHub" loading="lazy" />
                                     </a>
                                     <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer" class="social-link-item linkedin" aria-label="LinkedIn">
-                                        <img src="./images/linkedin-color-svgrepo-com.svg" alt="LinkedIn" />
-                                    </a>
-                                    <a href="./assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="social-link-item resume-chip" aria-label="View Resume PDF">
-                                        <i class="ri-file-text-line" aria-hidden="true"></i>
+                                        <img src="./images/linkedin-color-svgrepo-com.svg" alt="LinkedIn" loading="lazy" />
                                     </a>
                                 </div>
                             </div>
@@ -485,7 +470,7 @@
                     <a href="https://github.com/SPpawar027" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.linkedin.com/in/sagar-pawar-844781250/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </nav>
-                <p class="footer-copy">&copy; <span id="footerYear"></span> Sagar Pawar. Built with vanilla HTML, CSS &amp; JavaScript.</p>
+                <p class="footer-copy">&copy; <span id="footerYear"></span> Sagar Pawar. Vanilla HTML, CSS &amp; JavaScript.</p>
             </div>
         </footer>
     </main>
