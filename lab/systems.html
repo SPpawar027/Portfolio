@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Systems, Explained Simply — The Engineering Lab</title>
+    <meta name="description" content="Interactive system design experiments: API request lifecycle, database caching, concurrent booking, and authentication." />
+    <link rel="icon" href="../images/myimage.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/lab.css" />
+    <style>
+        .exp-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .explain-card {
+            margin-top: 1rem;
+            padding: 1rem 1.15rem;
+            border-radius: 12px;
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+        }
+        .slider-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .slider-box {
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+        }
+        .slider-box label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .slider-box input[type="range"] { width: 100%; accent-color: var(--lab-accent); }
+        .stats-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .stat-pill {
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+            border-radius: 12px;
+            padding: 0.85rem;
+            text-align: center;
+        }
+        .stat-pill strong { display: block; font-size: 1.35rem; color: var(--lab-text); }
+        .stat-pill span { font-size: 0.78rem; color: var(--lab-secondary); }
+        .race-lanes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .race-lane {
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        @media (max-width: 720px) {
+            .stats-3, .race-lanes { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="lab-nav" aria-label="Engineering Lab navigation">
+        <div class="lab-nav-inner">
+            <a href="index.html" class="lab-brand"><i class="ri-arrow-left-line" aria-hidden="true"></i> Engineering Lab<span>.</span></a>
+            <button type="button" class="lab-nav-toggle" id="labNavToggle" aria-expanded="false" aria-controls="labNavLinks" aria-label="Toggle menu">
+                <i class="ri-menu-3-line" aria-hidden="true"></i>
+            </button>
+            <div class="lab-nav-links" id="labNavLinks">
+                <a href="index.html">Lab Hub</a>
+                <a href="idea-to-production.html">Idea to Production</a>
+                <a href="systems.html" class="is-active">Systems</a>
+                <a href="ai-engineering.html">Building with AI</a>
+                <a href="notes.html">Notes</a>
+                <a href="../index.html#work">Projects</a>
+                <a href="../assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lab-nav-pill">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lab-container">
+        <header class="lab-hero">
+            <span class="lab-eyebrow">Interactive System Visualizations</span>
+            <h1 class="lab-title">Systems, Explained Simply</h1>
+            <p class="lab-subtitle">
+                Four interactive experiments demonstrating how requests, caches, concurrent bookings, and authentication behave under the hood.
+            </p>
+        </header>
+
+        <section class="lab-section">
+            <div class="segmented-wrap">
+                <div class="segmented-control" id="sysModeControl" role="tablist" aria-label="Explanation mode">
+                    <button type="button" role="tab" class="seg-btn" data-mode="simple" aria-selected="true">Simple Explanation</button>
+                    <button type="button" role="tab" class="seg-btn" data-mode="technical" aria-selected="false">Technical Deep Dive</button>
+                </div>
+                <span class="sim-badge">Interactive Educational Simulations</span>
+            </div>
+
+            <div class="exp-tabs" id="expTabs" role="tablist" aria-label="System experiments">
+                <button type="button" role="tab" class="lab-btn-ghost is-active" data-exp="api" aria-selected="true">1. API Request Lifecycle</button>
+                <button type="button" role="tab" class="lab-btn-ghost" data-exp="cache" aria-selected="false">2. Database Caching</button>
+                <button type="button" role="tab" class="lab-btn-ghost" data-exp="concurrency" aria-selected="false">3. Concurrent Booking</button>
+                <button type="button" role="tab" class="lab-btn-ghost" data-exp="auth" aria-selected="false">4. Authentication Lifecycle</button>
+            </div>
+
+            <article class="lab-card" id="expContainer" aria-live="polite"></article>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <div class="lab-container lab-footer-inner">
+            <span>Simulations use predefined educational logic · No real backend or secrets</span>
+            <div class="lab-footer-links">
+                <a href="idea-to-production.html">Zero to Production</a>
+                <a href="ai-engineering.html">Building with AI</a>
+                <a href="../index.html#work">Professional Work</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lab/common.js" defer></script>
+    <script src="../js/lab/systems.js" defer></script>
+</body>
+
+</html>

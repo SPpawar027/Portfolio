@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building Faster with AI — The Engineering Lab</title>
+    <meta name="description" content="Responsible AI-assisted engineering comparisons and an educational shopkeeper catalogue workflow simulation." />
+    <link rel="icon" href="../images/myimage.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/lab.css" />
+    <style>
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .compare-box {
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+            border-radius: 14px;
+            padding: 1.15rem;
+        }
+        .compare-box h3 {
+            font-size: 0.82rem;
+            font-family: var(--lab-mono);
+            text-transform: uppercase;
+            color: var(--lab-secondary);
+            margin-bottom: 0.45rem;
+        }
+        .compare-box.verified {
+            border-color: var(--lab-accent);
+            background: var(--lab-accent-soft);
+        }
+        .compare-box.verified h3 { color: var(--lab-accent-hover); }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.65rem;
+            list-style: none;
+            margin-top: 0.85rem;
+        }
+        .rules-grid li {
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.86rem;
+        }
+        @media (max-width: 760px) {
+            .compare-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="lab-nav" aria-label="Engineering Lab navigation">
+        <div class="lab-nav-inner">
+            <a href="index.html" class="lab-brand"><i class="ri-arrow-left-line" aria-hidden="true"></i> Engineering Lab<span>.</span></a>
+            <button type="button" class="lab-nav-toggle" id="labNavToggle" aria-expanded="false" aria-controls="labNavLinks" aria-label="Toggle menu">
+                <i class="ri-menu-3-line" aria-hidden="true"></i>
+            </button>
+            <div class="lab-nav-links" id="labNavLinks">
+                <a href="index.html">Lab Hub</a>
+                <a href="idea-to-production.html">Idea to Production</a>
+                <a href="systems.html">Systems</a>
+                <a href="ai-engineering.html" class="is-active">Building with AI</a>
+                <a href="notes.html">Notes</a>
+                <a href="../index.html#work">Projects</a>
+                <a href="../assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lab-nav-pill">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lab-container">
+        <header class="lab-hero">
+            <span class="lab-eyebrow">AI-Assisted Engineering Playground</span>
+            <h1 class="lab-title">Building Faster with AI — Without Losing Understanding</h1>
+            <p class="lab-subtitle">
+                AI is a practical development assistant—not an autonomous source of correctness. Engineers remain responsible for architecture, review, security, testing, and production reliability.
+            </p>
+        </header>
+
+        <section class="lab-section">
+            <div class="segmented-wrap">
+                <div class="segmented-control" id="aiModeControl" role="tablist" aria-label="Explanation mode">
+                    <button type="button" role="tab" class="seg-btn" data-mode="simple" aria-selected="true">Simple Explanation</button>
+                    <button type="button" role="tab" class="seg-btn" data-mode="technical" aria-selected="false">Technical Deep Dive</button>
+                </div>
+            </div>
+
+            <article class="lab-card" style="margin-bottom:1.5rem;">
+                <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:0.75rem;">Where AI Assists vs What Engineers Verify</h2>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" id="aiStageTabs" role="tablist"></div>
+                <div id="aiComparisonOut"></div>
+            </article>
+
+            <!-- Educational Shopkeeper Workflow Simulation -->
+            <article class="lab-card" style="margin-bottom:1.5rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <h2 style="font-size:1.3rem;font-weight:700;">Educational Simulation: Shopkeeper Catalogue AI Workflow</h2>
+                    <span class="sim-badge">Proposed Educational Workflow · Not Production AI</span>
+                </div>
+                <p style="font-size:0.92rem;color:var(--lab-body);margin-top:0.4rem;">
+                    Demonstrates how a local shopkeeper could extract structured catalogue fields from a photo/description—and why strict validation + human approval must block incomplete or uncertain AI output before saving to the database. (Uses mocked responses; no live AI API calls.)
+                </p>
+
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
+                    <button type="button" class="lab-btn" id="simShopClean">Simulate Valid Extraction</button>
+                    <button type="button" class="lab-btn-ghost" id="simShopFlawed">Simulate Incomplete / Flawed AI Output</button>
+                    <button type="button" class="lab-btn-ghost" id="simShopApprove" disabled>Human Review &amp; Approve</button>
+                </div>
+
+                <div class="flow-stage">
+                    <div class="flow-nodes" id="shopFlowNodes">
+                        <span class="flow-node" data-sstep="0">Photo &amp; Description</span>
+                        <span class="flow-connector"></span>
+                        <span class="flow-node" data-sstep="1">AI Extraction (Mocked)</span>
+                        <span class="flow-connector"></span>
+                        <span class="flow-node" data-sstep="2">Structured Data</span>
+                        <span class="flow-connector"></span>
+                        <span class="flow-node" data-sstep="3">Validation Gate</span>
+                        <span class="flow-connector"></span>
+                        <span class="flow-node" data-sstep="4">Human Approval</span>
+                        <span class="flow-connector"></span>
+                        <span class="flow-node" data-sstep="5">Database</span>
+                        <span class="flow-connector"></span>
+                        <span class="flow-node" data-sstep="6">Product Discovery</span>
+                    </div>
+                </div>
+                <div id="shopSimOut" style="margin-top:0.85rem;padding:1rem;border-radius:12px;background:var(--lab-bg);border:1px solid var(--lab-border);font-size:0.9rem;"></div>
+            </article>
+
+            <article class="lab-card">
+                <h2 style="font-size:1.2rem;font-weight:700;">Responsible AI Engineering Principles</h2>
+                <ul class="rules-grid">
+                    <li>Never share secrets, API keys, or confidential customer data</li>
+                    <li>Review every line of generated code before committing</li>
+                    <li>Verify dependencies, package versions, and real APIs</li>
+                    <li>Validate security, auth, and input boundaries</li>
+                    <li>Check assumptions against actual business rules</li>
+                    <li>Execute meaningful tests and retain decision ownership</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <div class="lab-container lab-footer-inner">
+            <span>Educational simulations use mocked data · Existing products do not claim production AI</span>
+            <div class="lab-footer-links">
+                <a href="idea-to-production.html">Zero to Production</a>
+                <a href="systems.html">Systems</a>
+                <a href="notes.html">Notes</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lab/common.js" defer></script>
+    <script src="../js/lab/ai-engineering.js" defer></script>
+</body>
+
+</html>

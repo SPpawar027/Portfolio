@@ -1325,6 +1325,133 @@
 }
 
 /* ==========================================================================
+   THE ENGINEERING LAB (Compact Homepage Preview)
+   ========================================================================== */
+.lab-featured-preview {
+    background: var(--bg-dark-band);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.85rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.lab-featured-meta {
+    max-width: 640px;
+}
+
+.lab-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.22);
+    color: #ddd6fe;
+    margin-bottom: 0.6rem;
+}
+
+.lab-featured-meta h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.lab-featured-meta p {
+    font-size: 0.93rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.lab-featured-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.lab-featured-cta .btn-primary-eng {
+    background: var(--accent-purple);
+    border-color: var(--accent-purple);
+}
+
+.lab-featured-cta .btn-primary-eng:hover {
+    background: #7c3aed;
+    border-color: #7c3aed;
+}
+
+.lab-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+}
+
+.lab-preview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lab-preview-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-purple);
+    box-shadow: var(--shadow-md);
+}
+
+.lab-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--accent-purple-soft);
+    color: var(--accent-purple);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+}
+
+.lab-preview-card h4 {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+.lab-preview-card p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+}
+
+@media screen and (max-width: 1024px) {
+    .lab-preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .lab-preview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
    10. CURRENTLY EXPLORING & 11. BEYOND ENGINEERING
    ========================================================================== */
 .exploring-strip {

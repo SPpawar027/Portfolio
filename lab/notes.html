@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Notes — The Engineering Lab</title>
+    <meta name="description" content="Concise engineering notes covering problem discovery, API lifecycles, concurrency, caching, native Android bridges, and AI validation." />
+    <link rel="icon" href="../images/myimage.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/lab.css" />
+    <style>
+        .notes-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .note-item-btn {
+            text-align: left;
+            padding: 0.75rem 0.95rem;
+            border-radius: 12px;
+            border: 1px solid var(--lab-border);
+            background: var(--lab-surface);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--lab-text);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .note-item-btn.is-active,
+        .note-item-btn:hover {
+            border-color: var(--lab-accent);
+            background: var(--lab-accent-soft);
+        }
+        .note-section {
+            margin-top: 1.1rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--lab-border);
+        }
+        .note-section h3 {
+            font-size: 0.78rem;
+            font-family: var(--lab-mono);
+            text-transform: uppercase;
+            color: var(--lab-accent);
+            margin-bottom: 0.3rem;
+        }
+        .note-section p { font-size: 0.93rem; color: var(--lab-body); }
+        @media (max-width: 860px) {
+            .notes-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="lab-nav" aria-label="Engineering Lab navigation">
+        <div class="lab-nav-inner">
+            <a href="index.html" class="lab-brand"><i class="ri-arrow-left-line" aria-hidden="true"></i> Engineering Lab<span>.</span></a>
+            <button type="button" class="lab-nav-toggle" id="labNavToggle" aria-expanded="false" aria-controls="labNavLinks" aria-label="Toggle menu">
+                <i class="ri-menu-3-line" aria-hidden="true"></i>
+            </button>
+            <div class="lab-nav-links" id="labNavLinks">
+                <a href="index.html">Lab Hub</a>
+                <a href="idea-to-production.html">Idea to Production</a>
+                <a href="systems.html">Systems</a>
+                <a href="ai-engineering.html">Building with AI</a>
+                <a href="notes.html" class="is-active">Notes</a>
+                <a href="../index.html#work">Projects</a>
+                <a href="../assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lab-nav-pill">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lab-container">
+        <header class="lab-hero">
+            <span class="lab-eyebrow">Concise Technical Writing</span>
+            <h1 class="lab-title">Engineering Notes</h1>
+            <p class="lab-subtitle">
+                Short, practical notes structured around real problems, everyday analogies, technical trade-offs, and common mistakes.
+            </p>
+        </header>
+
+        <section class="lab-section">
+            <div class="segmented-wrap">
+                <div class="segmented-control" id="notesModeControl" role="tablist" aria-label="Explanation mode">
+                    <button type="button" role="tab" class="seg-btn" data-mode="simple" aria-selected="true">Simple Explanation</button>
+                    <button type="button" role="tab" class="seg-btn" data-mode="technical" aria-selected="false">Technical Deep Dive</button>
+                </div>
+            </div>
+
+            <div class="notes-layout">
+                <aside class="notes-list" id="notesNav" aria-label="Published articles"></aside>
+                <article class="lab-card" id="noteArticle" aria-live="polite"></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <div class="lab-container lab-footer-inner">
+            <span>Engineering Notes · Sagar Pawar</span>
+            <div class="lab-footer-links">
+                <a href="idea-to-production.html">Zero to Production</a>
+                <a href="systems.html">Systems</a>
+                <a href="../index.html#work">Projects</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lab/common.js" defer></script>
+    <script src="../js/lab/notes.js" defer></script>
+</body>
+
+</html>

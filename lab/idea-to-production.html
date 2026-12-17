@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From Zero to Production — The Engineering Lab</title>
+    <meta name="description" content="Interactive 7-stage guide showing how a real-world software product is built from problem discovery to production." />
+    <link rel="icon" href="../images/myimage.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/lab.css" />
+    <style>
+        .stage-stepper {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+        .stage-tab {
+            border: 1px solid var(--lab-border);
+            background: var(--lab-surface);
+            border-radius: 12px;
+            padding: 0.65rem 0.5rem;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .stage-tab.is-active {
+            border-color: var(--lab-accent);
+            background: var(--lab-accent-soft);
+        }
+        .stage-tab-num {
+            display: block;
+            font-family: var(--lab-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--lab-accent);
+        }
+        .stage-tab-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--lab-text);
+        }
+        .progress-track {
+            height: 6px;
+            background: var(--lab-muted);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--lab-accent);
+            transition: width 0.25s ease;
+        }
+        .stage-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9rem;
+            margin-top: 1.25rem;
+        }
+        .stage-block {
+            background: var(--lab-bg);
+            border: 1px solid var(--lab-border);
+            border-radius: var(--lab-radius-md);
+            padding: 1.15rem;
+        }
+        .stage-block h3 {
+            font-size: 0.84rem;
+            font-family: var(--lab-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--lab-accent);
+            margin-bottom: 0.4rem;
+        }
+        .stage-block p, .stage-block li {
+            font-size: 0.9rem;
+            color: var(--lab-body);
+            line-height: 1.55;
+        }
+        .stage-block ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .stage-block li::before {
+            content: "▹ ";
+            color: var(--lab-accent);
+            font-weight: 700;
+        }
+        .interactive-box {
+            margin-top: 1.5rem;
+            border: 1px solid var(--lab-border-strong);
+            border-radius: var(--lab-radius-md);
+            padding: 1.35rem;
+            background: var(--lab-subtle);
+        }
+        .interactive-box h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+        }
+        .scenario-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 0.85rem 0;
+        }
+        .sim-output {
+            background: var(--lab-surface);
+            border: 1px solid var(--lab-border);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+        .metric-card {
+            background: var(--lab-surface);
+            border: 1px solid var(--lab-border);
+            border-radius: 12px;
+            padding: 0.9rem;
+        }
+        .metric-card strong { display: block; font-size: 1rem; color: var(--lab-text); }
+        .metric-card span { font-size: 0.78rem; color: var(--lab-secondary); }
+        .stage-nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--lab-border);
+        }
+        @media (max-width: 860px) {
+            .stage-stepper { grid-template-columns: repeat(2, 1fr); }
+            .stage-grid-6 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="lab-nav" aria-label="Engineering Lab navigation">
+        <div class="lab-nav-inner">
+            <a href="index.html" class="lab-brand"><i class="ri-arrow-left-line" aria-hidden="true"></i> Engineering Lab<span>.</span></a>
+            <button type="button" class="lab-nav-toggle" id="labNavToggle" aria-expanded="false" aria-controls="labNavLinks" aria-label="Toggle menu">
+                <i class="ri-menu-3-line" aria-hidden="true"></i>
+            </button>
+            <div class="lab-nav-links" id="labNavLinks">
+                <a href="index.html">Lab Hub</a>
+                <a href="idea-to-production.html" class="is-active">Idea to Production</a>
+                <a href="systems.html">Systems</a>
+                <a href="ai-engineering.html">Building with AI</a>
+                <a href="notes.html">Notes</a>
+                <a href="../index.html#work">Projects</a>
+                <a href="../assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lab-nav-pill">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lab-container">
+        <header class="lab-hero">
+            <span class="lab-eyebrow">Educational Case Journey · Automobile Service Booking Example</span>
+            <h1 class="lab-title">From Zero to Production: How a Software Product Is Built</h1>
+            <p class="lab-subtitle">
+                An educational walkthrough inspired by independent service-booking work—showing how a manual automobile workshop moves from paper registers to a reliable, production-ready system.
+            </p>
+        </header>
+
+        <section class="lab-section">
+            <div class="segmented-wrap">
+                <div class="segmented-control" id="guideModeControl" role="tablist" aria-label="Explanation mode">
+                    <button type="button" role="tab" class="seg-btn" data-mode="simple" aria-selected="true">Simple Explanation</button>
+                    <button type="button" role="tab" class="seg-btn" data-mode="technical" aria-selected="false">Technical Deep Dive</button>
+                </div>
+                <span class="sim-badge accent" id="stageCounterBadge">Stage 1 of 7</span>
+            </div>
+
+            <div class="stage-stepper" id="stageStepper" role="tablist" aria-label="Product development stages"></div>
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="stageProgressFill" style="width: 14.28%;"></div>
+            </div>
+
+            <article class="lab-card" id="stageContainer" aria-live="polite"></article>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <div class="lab-container lab-footer-inner">
+            <span>Educational Example · Not an invented client engagement</span>
+            <div class="lab-footer-links">
+                <a href="systems.html">Systems Playground</a>
+                <a href="ai-engineering.html">Building with AI</a>
+                <a href="../index.html#work">Professional Work</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lab/common.js" defer></script>
+    <script src="../js/lab/idea-to-production.js" defer></script>
+</body>
+
+</html>

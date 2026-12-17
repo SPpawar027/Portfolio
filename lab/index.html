@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Engineering Lab — Sagar Pawar</title>
+    <meta name="description" content="Interactive engineering playground exploring how ideas become products, how systems work, and how AI assists software development." />
+    <link rel="icon" href="../images/myimage.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/lab.css" />
+    <style>
+        .hub-featured {
+            background: #14161F;
+            color: #F8FAFC;
+            border-radius: var(--lab-radius-lg);
+            padding: 2.25rem;
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .hub-featured h2 {
+            font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+        .hub-featured p { color: #CBD5E1; font-size: 0.96rem; margin-bottom: 1.25rem; }
+        .hub-stages-mini {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        .hub-stage-chip {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.8rem;
+            color: #E2E8F0;
+            text-decoration: none;
+        }
+        .hub-stage-chip:hover { border-color: var(--lab-accent); }
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+        .hub-card {
+            background: var(--lab-surface);
+            border: 1px solid var(--lab-border);
+            border-radius: var(--lab-radius-lg);
+            padding: 1.65rem;
+            box-shadow: var(--lab-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hub-card:hover { transform: translateY(-2px); box-shadow: var(--lab-shadow-hover); }
+        .hub-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--lab-accent-soft);
+            color: var(--lab-accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .hub-card h3 { font-size: 1.22rem; font-weight: 700; }
+        .hub-card p { font-size: 0.92rem; color: var(--lab-body); }
+        .hub-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+        @media (max-width: 860px) {
+            .hub-featured, .hub-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="lab-nav" aria-label="Engineering Lab navigation">
+        <div class="lab-nav-inner">
+            <a href="../index.html" class="lab-brand"><i class="ri-arrow-left-line" aria-hidden="true"></i> Portfolio<span>.</span></a>
+            <button type="button" class="lab-nav-toggle" id="labNavToggle" aria-expanded="false" aria-controls="labNavLinks" aria-label="Toggle menu">
+                <i class="ri-menu-3-line" aria-hidden="true"></i>
+            </button>
+            <div class="lab-nav-links" id="labNavLinks">
+                <a href="index.html" class="is-active">Lab Hub</a>
+                <a href="idea-to-production.html">Idea to Production</a>
+                <a href="systems.html">Systems</a>
+                <a href="ai-engineering.html">Building with AI</a>
+                <a href="notes.html">Notes</a>
+                <a href="../index.html#work">Projects</a>
+                <a href="../assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="lab-nav-pill">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lab-container">
+        <header class="lab-hero">
+            <span class="lab-eyebrow">Interactive Engineering Playground</span>
+            <h1 class="lab-title">The Engineering Lab</h1>
+            <p class="lab-subtitle">
+                Exploring how ideas become products, how systems work and how technology solves real problems.
+            </p>
+        </header>
+
+        <section class="lab-section">
+            <article class="hub-featured">
+                <div>
+                    <span class="sim-badge accent">Featured Interactive Guide · 7 Stages</span>
+                    <h2>From Zero to Production: How a Software Product Is Built</h2>
+                    <p>
+                        Walk through a realistic educational example of an automobile service business digitizing appointment booking and staff coordination—from initial discovery to testing, CI/CD deployment, and post-launch improvement.
+                    </p>
+                    <a href="idea-to-production.html" class="lab-btn">
+                        <span>Start Stage 1: Discover the Problem</span>
+                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="hub-stages-mini" aria-label="Guide stages">
+                    <a href="idea-to-production.html?stage=1" class="hub-stage-chip">01. Discover Problem</a>
+                    <a href="idea-to-production.html?stage=2" class="hub-stage-chip">02. Define MVP</a>
+                    <a href="idea-to-production.html?stage=3" class="hub-stage-chip">03. Design System</a>
+                    <a href="idea-to-production.html?stage=4" class="hub-stage-chip">04. Build Product</a>
+                    <a href="idea-to-production.html?stage=5" class="hub-stage-chip">05. Test &amp; Validate</a>
+                    <a href="idea-to-production.html?stage=6" class="hub-stage-chip">06. Deploy</a>
+                    <a href="idea-to-production.html?stage=7" class="hub-stage-chip">07. Measure &amp; Improve</a>
+                </div>
+            </article>
+
+            <div class="hub-grid">
+                <article class="hub-card">
+                    <span class="hub-card-icon"><i class="ri-cpu-line" aria-hidden="true"></i></span>
+                    <h3>Systems, Explained Simply</h3>
+                    <p>Four interactive visualizations covering API Request Lifecycles, Database Caching, Concurrent Appointment Booking race conditions, and Authentication &amp; Authorization.</p>
+                    <div class="hub-links">
+                        <a href="systems.html" class="lab-btn">Open Systems Playground</a>
+                    </div>
+                </article>
+
+                <article class="hub-card">
+                    <span class="hub-card-icon"><i class="ri-sparkling-line" aria-hidden="true"></i></span>
+                    <h3>Building with AI</h3>
+                    <p>Interactive comparisons showing AI drafts vs engineer-reviewed solutions across requirements, code, debugging, testing, and deployment—plus a shopkeeper catalogue validation simulation.</p>
+                    <div class="hub-links">
+                        <a href="ai-engineering.html" class="lab-btn">Open AI Playground</a>
+                    </div>
+                </article>
+
+                <article class="hub-card">
+                    <span class="hub-card-icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span>
+                    <h3>Engineering for Reliability</h3>
+                    <p>Simulate real failure scenarios—double-booked slots, expired tokens, network drops, and failed CI/CD test gates before production deployment.</p>
+                    <div class="hub-links">
+                        <a href="idea-to-production.html?stage=5" class="lab-btn-ghost">Testing Playground</a>
+                        <a href="idea-to-production.html?stage=6" class="lab-btn-ghost">Deployment Pipeline</a>
+                    </div>
+                </article>
+
+                <article class="hub-card">
+                    <span class="hub-card-icon"><i class="ri-book-open-line" aria-hidden="true"></i></span>
+                    <h3>Engineering Notes</h3>
+                    <p>Concise technical articles with real-world analogies, trade-offs, common mistakes, and Simple / Technical explanation modes.</p>
+                    <div class="hub-links">
+                        <a href="notes.html" class="lab-btn-ghost">Read Engineering Notes</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <div class="lab-container lab-footer-inner">
+            <span>The Engineering Lab · Sagar Pawar</span>
+            <div class="lab-footer-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#work">Professional Work</a>
+                <a href="../assets/resume/Sagar_Pawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/lab/common.js" defer></script>
+</body>
+
+</html>
